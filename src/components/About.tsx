@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileText, Loader2 } from "lucide-react";
+import { ArrowUpRight, FileText, Loader2, MapPin, Building2 } from "lucide-react";
+import Image from "next/image";
+import styles from "./portfolio-home.module.css";
 import Link from "next/link";
 import { supabase } from "@/integrations/supabase/client";
 import GitHubStatsWidget from "@/components/widgets/GitHubStatsWidget";
@@ -16,19 +18,15 @@ import AnimatedPage from "@/components/AnimatedPage";
 import { getCardPattern } from "@/lib/design-patterns";
 import {
   PROFESSIONAL_SCOPE,
-  PROFESSIONAL_TITLE,
   FOUNDER_TITLE,
 } from "@/data/professional-profile";
 import {
   fadeUp,
   staggerContainer,
-  staggerChild,
   staggerChildScale,
   scrollRevealTransition,
   defaultViewport,
 } from "@/lib/motion";
-
-const PROFESSIONAL_FOCUS = "Software · ERPNext/Frappe · Integration";
 
 // --- Interfaces (from original file) ---
 interface Testimonial {
@@ -134,42 +132,6 @@ interface AboutProps {
   };
 }
 
-// --- Helper Component ---
-const StatCounter = ({
-  value,
-  duration = 2000,
-}: {
-  value: number;
-  duration?: number;
-}) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const end = value;
-    if (start === end) {
-      setCount(end);
-      return;
-    }
-
-    const totalMiliseconds = duration;
-    const incrementTime = totalMiliseconds / end;
-
-    const timer = setInterval(() => {
-      start += 1;
-      setCount(start);
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
-      }
-    }, incrementTime);
-
-    return () => clearInterval(timer);
-  }, [value, duration]);
-
-  return <span>{count}</span>;
-};
-
 // --- Main Component ---
 export default function About({
   isActive = false,
@@ -178,8 +140,7 @@ export default function About({
 }: AboutProps) {
   const [loading, setLoading] = useState(!initialData);
 
-  const [caseStudyCount] = useState(initialData?.caseStudyCount || 0);
-  const [projectCount] = useState(initialData?.projectCount || 0);
+  const [showActivity, setShowActivity] = useState(false);
   const [, setKpiStats] = useState<KpiStats>({
     years_experience:
       initialData?.personalInfo?.kpi_stats?.years_experience || "3+",
@@ -194,12 +155,6 @@ export default function About({
   const [personalInfo, setPersonalInfo] = useState<PersonalInfo | null>(
     initialData?.personalInfo || null,
   );
-
-  const focusAreas = [
-    "Software Development",
-    "APIs & Systems Integration",
-    "ERPNext / Frappe",
-  ];
 
   const buildAreaContent = initialData?.buildAreas || [];
 
@@ -259,7 +214,7 @@ export default function About({
   }
 
   return (
-    <AnimatedPage variant="dramatic">
+    <AnimatedPage>
       <article
         className={cn(
           "w-full max-w-full m-0 p-0",
@@ -267,182 +222,38 @@ export default function About({
         )}
         data-page="about"
       >
-        <div className="grid gap-4 min-w-0">
-          {/* 1. Welcome Banner */}
-          <motion.section
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className={cn(
-              "relative overflow-hidden p-6 rounded-2xl",
-              "border border-[hsl(var(--border))]",
-              "bg-[hsl(var(--card))/0.8] backdrop-blur-xl",
-              "shadow-sm",
-              "lg:grid lg:grid-cols-[1fr_auto] lg:gap-6 lg:items-center max-sm:p-4",
-            )}
-          >
-            {/* Decorative background glow */}
-            <div className="absolute -top-[30%] -right-[10%] w-[50%] h-[160%] rounded-full bg-[radial-gradient(circle,hsl(var(--accent)/0.08),transparent_60%)] pointer-events-none" />
-
-            <motion.div
-              variants={staggerChild}
-              className="min-w-0 mb-3 sm:mb-6 lg:mb-0"
-            >
-              <motion.h1
-                variants={staggerChild}
-                className="!text-[1.85rem] sm:!text-3xl lg:!text-4xl font-bold mb-2 leading-tight tracking-tight text-[hsl(var(--foreground))]"
-              >
-                {personalInfo?.full_name || "Msah Ambooka Abdulrahman"}
-              </motion.h1>
-
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1 sm:mt-2">
-                <p className="text-[0.8rem] md:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
-                  <span className="block font-semibold text-[hsl(var(--foreground))]">{FOUNDER_TITLE} · <a href="https://sufrone.com" className="underline underline-offset-4">Sufrone</a></span>
-                  <span className="block mt-1">{PROFESSIONAL_TITLE}</span>
-                  <span className="block mt-2 max-w-[68ch]">{PROFESSIONAL_SCOPE}</span>
-                </p>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[hsl(var(--accent))]/10 to-[hsl(var(--secondary))]/10 border border-[hsl(var(--accent))]/20 text-[9px] font-bold text-[hsl(var(--accent))] uppercase tracking-wider">
-                  <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent))]" />
-                  {PROFESSIONAL_FOCUS}
-                </div>
+        <div className={styles.home}>
+          <section className={styles.hero} aria-labelledby="home-title" data-testid="founder-hero">
+            <div className={styles.heroCopy}>
+              <div className={styles.eyebrow}><span className={styles.dot} /> Independent engineering · Nairobi, Kenya</div>
+              <h1 id="home-title">Building software.<br /><em>Connecting systems.</em></h1>
+              <p className={styles.identity}>{personalInfo?.full_name || "Msah Ambooka Abdulrahman"}</p>
+              <p className={styles.role}>{FOUNDER_TITLE} at <a href="https://sufrone.com">Sufrone</a></p>
+              <p className={styles.intro}>{PROFESSIONAL_SCOPE} From product development to the infrastructure that keeps businesses running.</p>
+              <div className={styles.actions}>
+                <Link href="#selected-work" className={styles.primary}>Explore my work <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link href="/resume" className={styles.secondary}><FileText size={17} aria-hidden="true" /> View CV</Link>
               </div>
-
-              <div className="flex flex-wrap gap-2 mt-4 sm:mt-5">
-                {focusAreas.map((area) => (
-                  <span
-                    key={area}
-                    className="inline-flex items-center rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.55] px-3 py-1.5 text-[0.72rem] font-bold text-[hsl(var(--foreground))] shadow-sm"
-                  >
-                    {area}
-                  </span>
-                ))}
+              <div className={styles.specialties}><span>Software engineering</span><span>ERPNext / Frappe</span><span>Systems integration</span></div>
+            </div>
+            <div className={styles.heroAside}>
+              <div className={styles.portrait}>
+                <Image src="/assets/images/my-avatar.jpg" alt="Portfolio owner's portrait" fill priority sizes="(max-width: 767px) 90vw, 360px" className={styles.portraitImage} />
+                <div className={styles.portraitCaption}><span><MapPin size={14} aria-hidden="true" /> Nairobi, Kenya</span><span>Engineering &amp; entrepreneurship</span></div>
               </div>
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/portfolio" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[hsl(var(--primary))] px-4 py-2 text-sm font-semibold !text-white">Explore work <ArrowUpRight size={15} aria-hidden="true" /></Link>
-                <Link href="/resume" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[hsl(var(--border))] px-4 py-2 text-sm font-semibold"><FileText size={15} aria-hidden="true" /> View CV</Link>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={staggerChild}
-              className="flex flex-wrap gap-2.5 max-sm:grid max-sm:grid-cols-3"
-            >
-              {[
-                { label: "Years Exp", value: "3+" },
-                { label: "Case Studies", value: caseStudyCount, counter: true },
-                { label: "Projects", value: projectCount, counter: true },
-              ].map((stat, i) => (
-                <div
-                  key={i}
-                  className={cn(
-                    "flex-1 min-w-[80px] p-3 rounded-2xl border border-[hsl(var(--border))]",
-                    "bg-[hsl(var(--card))/0.6] backdrop-blur-md",
-                    "shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md",
-                  )}
-                >
-                  <div className="flex items-center gap-2 text-[hsl(var(--accent))]">
-                    {i === 0 && (
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <circle cx="12" cy="8" r="5" />
-                        <path d="M3 21v-2a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v2" />
-                      </svg>
-                    )}
-                    {i === 1 && (
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                        <path d="M14 2v6h6" />
-                        <path d="M8 13h8" />
-                        <path d="M8 17h6" />
-                      </svg>
-                    )}
-                    {i === 2 && (
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <rect x="2" y="3" width="20" height="14" rx="2" />
-                        <line x1="8" y1="21" x2="16" y2="21" />
-                        <line x1="12" y1="17" x2="12" y2="21" />
-                      </svg>
-                    )}
-                    <span className="text-xl md:text-2xl font-extrabold text-[hsl(var(--foreground))]">
-                      {stat.counter ? (Number(stat.value) > 0 ? <StatCounter value={stat.value as number} /> : "—") : stat.value}
-                    </span>
-                  </div>
-                  <span className="block mt-1 text-[0.64rem] tracking-widest uppercase font-bold text-[hsl(var(--muted-foreground))]">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
-          </motion.section>
-
-          {/* 2. Dashboard Grid (Layout) */}
-          <motion.div
-            className="dashboard-grid grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2"
-            data-testid="dashboard-grid"
-            data-design-contract="restored dashboard: profile and education left; featured projects right; shared independent work experience"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-          >
-            {/* Center Column (Now Left) */}
-            <motion.div
-              variants={staggerChild}
-              className="flex min-w-0 flex-col"
-            >
-              {/* Profile & Education Widget */}
-              <ProfileWidget
-                personalInfo={personalInfo}
-                onOpenResume={onOpenResume}
-              />
-            </motion.div>
-
-            {/* Right Column */}
-            <motion.div
-              variants={staggerChild}
-              className="flex min-w-0 flex-col"
-            >
-              <div className="h-full min-w-0 w-full">
-                <FeaturedWorkWidget projects={initialData?.featuredProjects} />
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {/* 3. Engineering Bento Grid */}
-          <motion.section
-            className="min-w-0"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            transition={scrollRevealTransition}
-          >
-            <EngineeringBentoGrid
-              skills={initialData?.technologies}
-              proofStats={initialData?.proofStats}
-            />
-          </motion.section>
-
+              <a href="https://sufrone.com" className={styles.company}><span className={styles.companyIcon}><Building2 size={22} /></span><span><strong>Sufrone</strong><small>Independent software &amp; systems integration</small></span><ArrowUpRight size={18} /></a>
+            </div>
+          </section>
+          <section className={styles.impact} aria-label="Engineering impact">
+            {[
+              { label: "Monthly payment volume supported", value: "KES 1M+", slug: "mpesa-payment-integration-library" },
+              { label: "Field workers supported", value: "300+", slug: "hebatullah-erpnext-implementation" },
+              { label: "Workstations configured", value: "40+", slug: "mmust-lab-network-support" },
+            ].map(item => <Link key={item.slug} href={"/case-studies/" + item.slug} className={styles.impactItem}><span className={styles.impactNumber}>{item.value}</span><span>{item.label}</span><ArrowUpRight size={15} aria-hidden="true" /></Link>)}
+          </section>
+          <div id="selected-work" className={styles.anchor}><FeaturedWorkWidget projects={initialData?.featuredProjects} /></div>
+          <div className="dashboard-grid grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="dashboard-grid">
+            <div className="min-w-0"><ProfileWidget personalInfo={personalInfo} onOpenResume={onOpenResume} /></div>
           {/* 4. Expertise Section (What I Build) */}
           <motion.section
             className={cn(
@@ -469,7 +280,7 @@ export default function About({
             </p>
 
             <motion.div
-              className="grid grid-cols-1 lg:grid-cols-2 gap-3.5"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"
@@ -639,6 +450,16 @@ export default function About({
             </motion.div>
           </motion.section>
 
+          </div>
+          <EngineeringBentoGrid skills={initialData?.technologies} proofStats={initialData?.proofStats} />
+          <section className={styles.explore} aria-labelledby="explore-heading">
+            <div><p className={styles.eyebrow}>Beyond the portfolio</p><h2 id="explore-heading">Ideas, experiments &amp; ongoing learning</h2></div>
+            <div className={styles.exploreLinks}>
+              <Link href="/blog"><span><strong>Technical writing</strong><small>Engineering notes and insights</small></span><ArrowUpRight size={18} /></Link>
+              <Link href="/nexus-log"><span><strong>Nexus Log</strong><small>Learning roadmap and technical practice</small></span><ArrowUpRight size={18} /></Link>
+              <Link href="/case-studies"><span><strong>Case studies</strong><small>Architecture and implementation decisions</small></span><ArrowUpRight size={18} /></Link>
+            </div>
+          </section>
           {/* 6. Compact CTA */}
           <motion.section
             className={cn(
@@ -700,9 +521,9 @@ export default function About({
             viewport={defaultViewport}
             transition={scrollRevealTransition}
           >
-            <details className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4">
+            <details onToggle={event => setShowActivity(event.currentTarget.open)} className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4">
               <summary className="cursor-pointer text-sm font-semibold">GitHub activity &amp; engineering archive</summary>
-              <div className="mt-4"><GitHubStatsWidget fullWidth initialStats={initialData?.githubStats} /></div>
+              {showActivity && <div className="mt-4"><GitHubStatsWidget fullWidth initialStats={initialData?.githubStats} /></div>}
             </details>
           </motion.section>
         </div>

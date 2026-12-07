@@ -28,11 +28,7 @@ const githubConfig = {
 };
 
 const getProjectImage = (repo: GitHubRepo): string => {
-  if (repo.homepage) {
-    return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
-  }
-
-  return "https://opengraph.githubassets.com/1/torvalds/reddit-news";
+  return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
 };
 
 interface GitHubProject {
