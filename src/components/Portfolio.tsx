@@ -1,5 +1,7 @@
 "use client";
 
+import { repositoryShowcase } from "@/data/repository-showcase";
+import RepositoryShowcaseCard from "@/components/founder/RepositoryShowcaseCard";
 import SufroneShowcase from "@/components/SufroneShowcase";
 import { categoryLabels, statusLegend } from "@/data/professional-projects";
 import { useState, useEffect, useMemo } from "react";
@@ -88,7 +90,7 @@ const LOGO_MAP: Record<string, string> = {
 const defaultGithubConfig = {
   username: "ambooka",
   featuredThreshold: 5,
-  maxRepos: 100,
+  maxRepos: undefined,
   sortBy: "updated" as const,
 };
 
@@ -96,7 +98,7 @@ const getProjectImage = (repo: GitHubRepo): string => {
   if (repo.homepage) {
     return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
   }
-  return "https://opengraph.githubassets.com/1/torvalds/reddit-news";
+  return "/icons/3d/code-blocks.png";
 };
 
 // --- Portfolio Component ---
@@ -123,7 +125,7 @@ interface PortfolioProps {
     username: string;
     token?: string;
     featuredThreshold: number;
-    maxRepos: number;
+    maxRepos?: number;
     sortBy: "updated" | "stars" | "created";
   };
   initialProjects?: Project[];
@@ -140,9 +142,10 @@ export default function Portfolio({
 }: PortfolioProps) {
   const [filter, setFilter] = useState("all");
   const [discipline, setDiscipline] = useState("all");
+  const [showcaseSearch, setShowcaseSearch] = useState("");
   useEffect(() => {
     const selected = new URLSearchParams(window.location.search).get("discipline");
-    if (["all", "infrastructure", "software", "enterprise", "research"].includes(selected || "")) setDiscipline(selected!);
+    if (["all", "infrastructure", "software", "enterprise", "research", "security"].includes(selected || "")) setDiscipline(selected!);
   }, []);
   const [loading, setLoading] = useState(!initialProjects);
   const [error, setError] = useState<string | null>(null);
@@ -261,7 +264,12 @@ export default function Portfolio({
     if (project.category === "enterprise") return "enterprise";
     return "software";
   };
-  const curatedProjects = allProjects.filter((project) => discipline === "all" || classify(project) === discipline || (discipline === "software" && classify(project) === "research")).slice().sort((a,b)=>a.displayOrder-b.displayOrder);
+  const matches = (category: string) => discipline === "all" || category === discipline || (discipline === "software" && category === "research");
+  const query = showcaseSearch.trim().toLowerCase();
+  const curatedProjects = allProjects.filter(project => matches(classify(project)) && [project.title,project.oneLine,...project.stack].join(" ").toLowerCase().includes(query)).slice().sort((a,b)=>a.displayOrder-b.displayOrder);
+  const knownRepos = new Set(allProjects.map(project=>project.proof.github?.replace(/\/$/,"").toLowerCase()).filter(Boolean));
+  const sourceShowcase = repositoryShowcase.filter(item => !knownRepos.has(("https://github.com/ambooka/"+item.repo).toLowerCase()) && matches(item.discipline) && [item.title,item.description,item.detail,...item.stack].join(" ").toLowerCase().includes(query));
+  const showcaseCount = curatedProjects.length + sourceShowcase.length;
 
   const filterOptions = [
     { value: "all", label: "All" },
@@ -299,7 +307,9 @@ export default function Portfolio({
         </motion.header>
 
 
-        {allProjects.length > 0 && (
+        <div className="mb-8"><SufroneShowcase /></div>
+        <div className="mb-6 flex flex-wrap gap-2"><a href="#engineering-work" className="rounded-xl border border-[hsl(var(--border))] px-4 py-2 text-sm font-bold">Project showcase</a><Link href="/case-studies" className="rounded-xl border border-[hsl(var(--border))] px-4 py-2 text-sm font-bold">Engineering case studies</Link><a href="#repositories" className="rounded-xl border border-[hsl(var(--border))] px-4 py-2 text-sm font-bold">Repository archive</a></div>
+        {(allProjects.length > 0 || repositoryShowcase.length > 0) && (
           <section id="engineering-work" className="mb-10 scroll-mt-28" aria-labelledby="projects-title">
             <div className="mb-6 flex flex-col gap-2">
               <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[hsl(var(--accent))]">
@@ -309,15 +319,16 @@ export default function Portfolio({
                 id="projects-title"
                 className="text-2xl font-black tracking-tight text-[hsl(var(--foreground))]"
               >
-                Selected engineering work
+                Project showcase
               </h3>
               <p className="max-w-[760px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
-                Explore the work by discipline. Full case studies retain the architecture, technology choices, implementation and outcomes.
+                Explore completed engineering work, documented products, prototypes and experiments. Only selected projects have detailed case studies.
               </p>
             </div>
 
-            <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter engineering work by discipline">{[["all","All work"],["infrastructure","Infrastructure"],["software","Software engineering"],["enterprise","Enterprise systems"],["research","Applied research"]].map(([value,label])=><button key={value} type="button" aria-pressed={discipline===value} onClick={()=>setDiscipline(value)} className={cn("min-h-10 rounded-full border px-4 py-2 text-xs font-bold transition-colors",discipline===value?"border-[hsl(var(--accent)/0.4)] bg-[hsl(var(--accent)/0.12)] text-[hsl(var(--foreground))]":"border-[hsl(var(--border))] bg-[hsl(var(--card)/0.65)] text-[hsl(var(--muted-foreground))]")}>{label}</button>)}</div>
-            <p className="mb-3 text-xs text-[hsl(var(--muted-foreground))]" aria-live="polite">{curatedProjects.length} selected projects</p>
+            <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter engineering work by discipline">{[["all","All work"],["infrastructure","Infrastructure"],["software","Software engineering"],["enterprise","Enterprise systems"],["research","Applied research"],["security","Security"]].map(([value,label])=><button key={value} type="button" aria-pressed={discipline===value} onClick={()=>setDiscipline(value)} className={cn("min-h-10 rounded-full border px-4 py-2 text-xs font-bold transition-colors",discipline===value?"border-[hsl(var(--accent)/0.4)] bg-[hsl(var(--accent)/0.12)] text-[hsl(var(--foreground))]":"border-[hsl(var(--border))] bg-[hsl(var(--card)/0.65)] text-[hsl(var(--muted-foreground))]")}>{label}</button>)}</div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><label className="relative block w-full max-w-md"><Search size={17} className="absolute left-3 top-1/2 -translate-y-1/2 text-[hsl(var(--muted-foreground))]"/><input aria-label="Search showcase projects" value={showcaseSearch} onChange={e=>setShowcaseSearch(e.target.value)} placeholder="Search projects or technologies" className="w-full rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] py-2.5 pl-10 pr-3 text-sm"/></label><p className="text-xs text-[hsl(var(--muted-foreground))]" aria-live="polite">{showcaseCount} projects</p></div>
+            {showcaseCount===0 && <p className="rounded-xl border border-[hsl(var(--border))] p-5 text-sm">No projects match this selection. Try another filter or search.</p>}
             <motion.div key={discipline}
               className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
               variants={staggerContainer}
@@ -404,13 +415,12 @@ export default function Portfolio({
                     </motion.article>
                   );
                 })}
+              {sourceShowcase.map((item,index)=><RepositoryShowcaseCard key={item.slug} item={item} index={index+curatedProjects.length}/>)}
             </motion.div>
           </section>
         )}
 
-        <SufroneShowcase />
-
-        {projects.length > 0 && (
+        {(projects.length > 0 || loading || error || initialProjects?.length===0) && (
         <section id="repositories" className="scroll-mt-28" aria-labelledby="repo-archive-title">
           <div className="flex flex-col gap-2 mb-6">
             <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[hsl(var(--accent))]">
@@ -435,7 +445,7 @@ export default function Portfolio({
                 type="text"
                 placeholder="Search by name, tech or description..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {setSearchQuery(e.target.value);setCurrentPage(1);}}
                 className="w-full bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-full py-3 pl-12 pr-4 focus:outline-none focus:border-[hsl(var(--accent))] focus:ring-2 focus:ring-[hsl(var(--accent)/0.2)] transition-all shadow-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))]"
               />
             </div>
@@ -477,7 +487,7 @@ export default function Portfolio({
             <>
               <motion.div
                 className="project-list grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5 w-full"
-                data-testid="project-list"
+                data-testid="repository-list"
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
@@ -581,7 +591,7 @@ export default function Portfolio({
 
                           <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] line-clamp-3 mb-6 flex-1 opacity-90">
                             {repo.description ||
-                              "Integrating complex systems with elegant solutions. This project showcases scalable architecture and modern engineering practices."}
+                              "No repository description provided. View the source for details."}
                           </p>
 
                           {/* Actions */}

@@ -30,3 +30,6 @@ Reference patterns studied: https://piet.page/ (ventures and current work), http
 
 ## Preserve software engineering breadth
 Keep the approved founder overview layout. Integrate software into the founder story and existing experience card with three evidence links. About explains the progression from application development to infrastructure and security. Ventures uses a single filterable curated project grid, replacing duplicate project cards, and retains the searchable public repository archive. Merge missing reviewed release records into partial CMS results for projects and case studies. No live database changes.
+
+## Final showcase pass
+Reviewed metadata for 27 public personal repositories, READMEs and source paths for substantive projects. Added source-backed showcase cards for MiniDB, Ziada, Storyline, Shopping/MPOS, Skytracks, Intellicam (simulation), Code Reel, Insight, Teleboard, Bridge of Hope and Art & Hearts. Forks, empty repositories and unclear work remain in the repository archive, not claimed as original products. Existing completed projects and case-study routes remain. Showcases distinguish prototype/development from production, use actual MiniDB screenshot and clearly labeled decorative assets elsewhere. Repository pagination no longer defaults to a 100-repo cap. No live DB or production changes.

@@ -23,7 +23,7 @@ const githubConfig = {
   username: "ambooka",
 
   featuredThreshold: 5,
-  maxRepos: 100,
+  maxRepos: undefined,
   sortBy: "updated" as const,
 };
 
@@ -32,7 +32,7 @@ const getProjectImage = (repo: GitHubRepo): string => {
     return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
   }
 
-  return "https://opengraph.githubassets.com/1/torvalds/reddit-news";
+  return "/icons/3d/code-blocks.png";
 };
 
 interface GitHubProject {

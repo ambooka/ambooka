@@ -52,11 +52,10 @@ export default async function CaseStudiesPage() {
             Project proof
           </span>
           <h1 className="mt-4 max-w-4xl text-[2.25rem] font-black leading-tight tracking-tight text-[hsl(var(--foreground))] sm:text-5xl">
-            Case studies that show decisions, tradeoffs, and business value.
+            Engineering case studies
           </h1>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-[hsl(var(--muted-foreground))] sm:text-base">
-            Each write-up keeps the focus on the problem, architecture,
-            implementation choices, quality evidence, and measurable impact.
+            Detailed accounts of selected work: the problem, implementation choices, evidence and outcomes. Not every showcased project requires a case study.
           </p>
         </div>
 
@@ -77,6 +76,7 @@ export default async function CaseStudiesPage() {
         </div>
       </section>
 
+      <div className="flex justify-end"><Link href="/portfolio#engineering-work" className="inline-flex items-center gap-2 text-sm font-bold">Browse the full project showcase <ArrowUpRight size={16}/></Link></div>
       <section className="grid gap-5 lg:grid-cols-2">
         {caseStudies.map((study) => {
           const project = projects.find((item) => item.slug === study.projectSlug);
