@@ -15,3 +15,9 @@ Public positioning: Founder & Chief Systems Architect — Sufrone. Employed titl
 
 ## Release boundary
 Do not merge, change DNS or production Supabase data, or deploy production functions without approval. Review database content, assistant function and résumé variants before production. The public direction excludes private financial targets and internal study schedules. Existing legacy routes remain available. Verify official domain/canonical configuration separately.
+
+## Founder UI implementation
+- Founder-first homepage, dedicated Sufrone venture page, infrastructure-led work page and refined engineering direction.
+- Shared editorial navigation/footer, responsive menu and inline résumé printing; dashboard overlays and repository statistics are removed from the primary public experience.
+- Existing brand palette and portrait retained; historical application projects remain in the work archive. No database changes or production merge.
+- Build and browser checks remain required before production.

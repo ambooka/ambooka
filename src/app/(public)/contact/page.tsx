@@ -4,7 +4,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Abdulrahman Ambooka Msah about software, backend, payment-integration, ERP, or IT-infrastructure opportunities.",
+    "Contact Abdulrahman Ambooka Msah about enterprise infrastructure, cybersecurity, professional opportunities and Sufrone partnerships.",
 };
 
 export default function ContactPage() {
