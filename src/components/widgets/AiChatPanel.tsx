@@ -40,7 +40,7 @@ export default function AiChatPanel({
       id: "system-welcome",
       role: "assistant",
       content:
-        "Hello! Ask me about Abdulrahman’s experience, completed projects, or technical skills.",
+        "Hello! I can help you explore Abdulrahman’s work, Sufrone’s products, his engineering background and ways to collaborate.",
       timestamp: new Date(),
     },
   ]);
@@ -148,7 +148,7 @@ export default function AiChatPanel({
         id: "system-welcome",
         role: "assistant",
         content:
-          "Hello! Ask me about Abdulrahman’s experience, completed projects, or technical skills.",
+          "Hello! I can help you explore Abdulrahman’s work, Sufrone’s products, his engineering background and ways to collaborate.",
         timestamp: new Date(),
       },
     ]);

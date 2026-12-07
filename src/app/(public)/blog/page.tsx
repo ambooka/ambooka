@@ -14,28 +14,28 @@ export async function generateMetadata(): Promise<Metadata> {
     .limit(1)
     .maybeSingle();
 
-  const title = "Blog";
+  const title = "Insights";
   const description = latestPost
-    ? `Latest note: ${latestPost.title}. ${latestPost.excerpt || "Read practical notes on software, backend APIs, payments, infrastructure, and computer vision."}`
-    : "Practical engineering notes on software delivery, payment integrations, ERP systems, IT infrastructure, and computer vision by Abdulrahman Ambooka Msah.";
+    ? `Latest note: ${latestPost.title}. ${latestPost.excerpt || "Read practical notes on infrastructure, security, enterprise systems and engineering."}`
+    : "Practical engineering notes on enterprise infrastructure, security, systems and prior technical work by Abdulrahman Ambooka Msah.";
 
   return {
     title,
     description,
     keywords: [
-      "Software Engineering Blog",
-      "Backend Engineering",
+      "Infrastructure Engineering",
+      "Cybersecurity",
       "IT Infrastructure",
       "ERP Implementation",
       "Payment Integrations",
       "Computer Vision",
-      "Nairobi Software Engineer",
+      "Sufrone Founder",
     ],
     alternates: {
       canonical: "/blog",
     },
     openGraph: {
-      title: "Blog | Abdulrahman Ambooka Msah",
+      title: "Insights | Abdulrahman Ambooka Msah",
       description,
       type: "website",
       url: "https://ambooka.dev/blog",
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Blog | Abdulrahman Ambooka Msah",
+      title: "Insights | Abdulrahman Ambooka Msah",
       description,
       images: ["/og-image.png"],
     },

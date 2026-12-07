@@ -60,7 +60,7 @@ export default function PublicThemeContainer({ children, profile }: { children: 
 
     return (
         <div className={cn(
-            "w-full min-h-screen relative",
+            "w-full min-h-screen relative flex flex-col",
             "opacity-100",
             "transition-opacity duration-200"
         )}>
@@ -70,7 +70,7 @@ export default function PublicThemeContainer({ children, profile }: { children: 
 
             <TopHeader profile={profile} onProfileClick={() => setIsProfileOpen(true)} />
 
-            <main id="main-content" className="w-full pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-12 pt-4 mb-8 px-3 sm:px-4 md:px-6 lg:px-8 flex justify-center">
+            <main id="main-content" className="w-full flex-1 pb-5 md:pb-8 pt-4 scroll-mt-24 px-3 sm:px-4 md:px-6 lg:px-8 flex justify-center">
                 <div className="w-full max-w-[1440px]">
                     <AnimatePresence mode="wait" initial={false}>
                         <div key={pathname}>

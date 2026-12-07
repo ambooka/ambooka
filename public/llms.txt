@@ -2,11 +2,11 @@
 
 ## Professional identity
 
-Abdulrahman Ambooka Msah is a Computer Science graduate and software engineer based in Nairobi, Kenya. His work combines full-stack and backend software delivery with production payment integrations, ERP implementation, IT infrastructure administration, and applied computer vision. He is currently an IT Administrator at Bayina Academy.
+Abdulrahman Ambooka Msah is a Computer Science graduate, founder of Sufrone and IT Administrator at Bayinah Academy in Nairobi, Kenya. His current focus is enterprise infrastructure, cybersecurity and dependable systems. Software engineering and business-system delivery are foundational capabilities that inform his current work.
 
 ## Headline
 
-Software Engineer | Backend Systems & Infrastructure
+Founder & Chief Systems Architect — Sufrone
 
 ## Verified highlights
 
@@ -19,7 +19,9 @@ Software Engineer | Backend Systems & Infrastructure
 
 ## Public routes
 
-- `/`: professional overview
+- `/`: founder and professional overview
+- `/direction`: engineering direction and planned development, not earned credentials
+- `/about`: personal story and multidisciplinary engineering background
 - `/resume`: experience, education, skills, and selected projects
 - `/portfolio`: completed projects and public GitHub repositories
 - `/case-studies`: detailed completed-project evidence

@@ -8,13 +8,13 @@ import { fetchCompletedProjects } from "@/lib/portfolio-db";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Ventures & Engineering Work",
   description:
-    "Completed software, payment-integration, ERP, infrastructure, and computer-vision projects by Abdulrahman Ambooka Msah.",
+    "Enterprise infrastructure, software engineering, systems integration and applied research by Abdulrahman Ambooka Msah.",
   openGraph: {
     title: "Portfolio | Abdulrahman Ambooka Msah",
     description:
-      "Recruiter-focused evidence from completed software, backend, business-systems, and infrastructure work.",
+      "Explore infrastructure deployments, software projects, business systems and applied research.",
     images: ["/og-image.png"],
   },
 };
@@ -23,7 +23,7 @@ const githubConfig = {
   username: "ambooka",
 
   featuredThreshold: 5,
-  maxRepos: 100,
+  maxRepos: undefined,
   sortBy: "updated" as const,
 };
 
@@ -32,7 +32,7 @@ const getProjectImage = (repo: GitHubRepo): string => {
     return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
   }
 
-  return "https://opengraph.githubassets.com/1/torvalds/reddit-news";
+  return "/icons/3d/code-blocks.svg";
 };
 
 interface GitHubProject {

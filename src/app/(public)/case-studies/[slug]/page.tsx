@@ -135,8 +135,8 @@ export default async function CaseStudyPage({
               icon={<Activity size={16} />}
             />
             <InfoCard
-              label="Implementation"
-              value={`${evidence.length} engineering practices`}
+              label="Project status"
+              value={statusLegend[project.status]}
               icon={<Sparkles size={16} />}
             />
           </aside>
@@ -204,10 +204,10 @@ export default async function CaseStudyPage({
         <CaseBlock title="Architecture" items={study.architecture} />
         <CaseBlock title="Key Decisions" items={study.keyDecisions} />
         <CaseBlock title="Implementation" items={study.implementation} />
-        <CaseBlock title="Quality Gates" items={study.quality} />
+        <CaseBlock title="Evidence & Limitations" items={study.quality} />
         <CaseBlock title="Results" items={study.results} emphasis />
         <CaseBlock
-          title="Future Improvements"
+          title="Lessons & Next Steps"
           items={study.futureImprovements}
         />
         {evidence.length > 0 && (
@@ -254,13 +254,15 @@ function CaseBlock({
   items: string[];
   emphasis?: boolean;
 }) {
+  const content = items.filter(item => item.trim());
+  if (!content.length) return null;
   return (
     <section className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.82] p-6 shadow-sm">
       <h2 className="text-xl font-black tracking-tight text-[hsl(var(--foreground))]">
         {title}
       </h2>
       <ul className="mt-4 grid gap-3">
-        {items.map((item) => (
+        {content.map((item) => (
           <li
             key={item}
             className="flex gap-3 text-sm leading-7 text-[hsl(var(--muted-foreground))]"

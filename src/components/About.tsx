@@ -4,7 +4,9 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import GitHubStatsWidget from "@/components/widgets/GitHubStatsWidget";
+import FounderVentureWidget from "@/components/widgets/FounderVentureWidget";
+import Link from "next/link";
+import { ArrowUpRight, ShieldCheck, Server, Cloud, Network } from "lucide-react";
 import FeaturedWorkWidget from "@/components/widgets/FeaturedWorkWidget";
 import type { Project } from "@/types/portfolio";
 import EngineeringBentoGrid from "@/components/widgets/EngineeringBentoGrid";
@@ -26,7 +28,7 @@ import {
   defaultViewport,
 } from "@/lib/motion";
 
-const PROFESSIONAL_FOCUS = "Software · ERPNext/Frappe · Integration";
+const PROFESSIONAL_FOCUS = "Founder · Sufrone";
 
 // --- Interfaces (from original file) ---
 interface Testimonial {
@@ -177,7 +179,6 @@ export default function About({
   const [loading, setLoading] = useState(!initialData);
 
   const [caseStudyCount] = useState(initialData?.caseStudyCount || 0);
-  const [projectCount] = useState(initialData?.projectCount || 0);
   const [, setKpiStats] = useState<KpiStats>({
     years_experience:
       initialData?.personalInfo?.kpi_stats?.years_experience || "3+",
@@ -194,12 +195,11 @@ export default function About({
   );
 
   const focusAreas = [
-    "Software Development",
-    "APIs & Systems Integration",
-    "ERPNext / Frappe",
+    "Enterprise Infrastructure",
+    "Cybersecurity",
+    "Hybrid Cloud",
   ];
 
-  const buildAreaContent = initialData?.buildAreas || [];
 
   useEffect(() => {
     if (!initialData) {
@@ -291,16 +291,14 @@ export default function About({
                 className="!text-[1.75rem] sm:!text-3xl lg:!text-4xl font-extrabold mb-3 leading-tight tracking-tight text-[hsl(var(--foreground))]"
               >
                 <span className="bg-gradient-to-br from-[hsl(var(--accent))] to-[hsl(var(--secondary))] bg-clip-text text-transparent">
-                  {PROFESSIONAL_TITLE}
+                  Abdulrahman Ambooka Msah
                 </span>
               </motion.h1>
 
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1 sm:mt-2">
                 <p className="text-[0.8rem] md:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
-                  {PROFESSIONAL_TITLE} •
-                  <span className="text-[hsl(var(--accent))] font-semibold ml-1">
-                    {PROFESSIONAL_SCOPE}
-                  </span>
+                  <span className="font-bold text-[hsl(var(--foreground))]">{PROFESSIONAL_TITLE}</span>
+                  <span className="block mt-1">{PROFESSIONAL_SCOPE}</span>
                 </p>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[hsl(var(--accent))]/10 to-[hsl(var(--secondary))]/10 border border-[hsl(var(--accent))]/20 text-[9px] font-bold text-[hsl(var(--accent))] uppercase tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent))] animate-pulse" />
@@ -325,9 +323,9 @@ export default function About({
               className="flex flex-wrap gap-2.5 max-sm:grid max-sm:grid-cols-3"
             >
               {[
-                { label: "Years Exp", value: "3+" },
+                { label: "Workstations", value: "40+" },
                 { label: "Case Studies", value: caseStudyCount, counter: true },
-                { label: "Projects", value: projectCount, counter: true },
+                { label: "Devices affected", value: "200+" },
               ].map((stat, i) => (
                 <div
                   key={i}
@@ -396,6 +394,8 @@ export default function About({
             </motion.div>
           </motion.section>
 
+          <FounderVentureWidget />
+
           {/* 2. Dashboard Grid (Layout) */}
           <motion.div
             className="dashboard-grid grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2"
@@ -444,7 +444,7 @@ export default function About({
             />
           </motion.section>
 
-          {/* 4. Expertise Section (What I Build) */}
+          {/* 4. Expertise Section (Engineering Focus) */}
           <motion.section
             className={cn(
               "relative overflow-hidden p-6 lg:p-7 rounded-2xl",
@@ -462,11 +462,10 @@ export default function About({
             <div className="absolute -bottom-[20%] -left-[10%] w-[40%] h-[140%] rounded-full bg-[radial-gradient(circle,hsl(var(--secondary)/0.06),transparent_55%)] pointer-events-none" />
 
             <h2 className="text-[clamp(1.25rem,2.8vw,1.7rem)] font-extrabold text-[hsl(var(--foreground))] tracking-[-0.03em] mb-1.5">
-              What I Build
+              Engineering Focus
             </h2>
             <p className="max-w-[72ch] text-[0.88rem] leading-relaxed text-[hsl(var(--muted-foreground))] mb-5">
-              Delivered full-stack products, backend integrations, business
-              systems, and dependable IT infrastructure.
+              The systems I operate today and the capabilities I am developing through Sufrone.
             </p>
 
             <motion.div
@@ -478,112 +477,42 @@ export default function About({
             >
               {[
                 {
-                  phase: "Software delivery",
-                  title: "Full-Stack Product Engineering",
-                  desc: "Next.js and React interfaces, TypeScript application logic, Supabase-backed content, admin workflows, and end-to-end testing.",
-                  tags: ["Next.js", "TypeScript", "Playwright"],
+                  phase: "Hands-on experience",
+                  title: "Enterprise Infrastructure",
+                  desc: "Linux and Windows servers, enterprise networks, DNS, VoIP, CCTV, endpoint deployment and operational troubleshooting.",
+                  tags: ["Linux", "Windows Server", "Networking"],
                   iconBase:
                     "text-[hsl(var(--accent))] bg-[hsl(var(--accent))/0.1]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="16 18 22 12 16 6" />
-                      <polyline points="8 6 2 12 8 18" />
-                    </svg>
-                  ),
+                  iconSvg: (<Server size={24} />),
                 },
                 {
-                  phase: "Professional experience",
-                  title: "Business Systems & ERP",
-                  desc: "ERPNext implementation, business-process design, procurement workflows, accounting setup, inventory operations, and CMS enablement.",
-                  tags: ["ERPNext", "Process Design", "CMS"],
+                  phase: "Current specialization",
+                  title: "Infrastructure Security",
+                  desc: "Identity administration and access controls form my practical foundation; I am deepening network defense, hardening, monitoring and recovery.",
+                  tags: ["Active Directory", "Access Control", "Security"],
                   iconBase:
                     "text-[hsl(var(--secondary))] bg-[hsl(var(--secondary))/0.1]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-                    </svg>
-                  ),
+                  iconSvg: (<ShieldCheck size={24} />),
                 },
                 {
-                  phase: "Production delivery",
-                  title: "Backend APIs & Integrations",
-                  desc: "REST API development, PostgreSQL-backed services, M-Pesa Daraja payment flows, webhook validation, retries, and asynchronous processing.",
-                  tags: ["Node.js", "REST APIs", "PostgreSQL"],
+                  phase: "Developing capability",
+                  title: "Cloud & Platform Engineering",
+                  desc: "Building on Linux hosting and container deployment, with a focus on reproducible infrastructure, hybrid cloud and operational resilience.",
+                  tags: ["Linux", "Docker", "Cloud Architecture"],
                   iconBase: "text-[hsl(192_82%_37%)] bg-[hsl(192_82%_37%)/0.1]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                      <path d="M2 17l10 5 10-5" />
-                      <path d="M2 12l10 5 10-5" />
-                    </svg>
-                  ),
+                  iconSvg: (<Cloud size={24} />),
                 },
                 {
                   phase: "Professional experience",
-                  title: "IT Infrastructure & Support",
-                  desc: "Windows Server, Active Directory, networking, VoIP, CCTV, biometric systems, workstation deployment, and end-user support.",
-                  tags: ["Windows Server", "Networking", "Active Directory"],
+                  title: "Enterprise Systems Integration",
+                  desc: "ERP implementation, payments and application integration remain supporting experience for dependable business operations.",
+                  tags: ["ERPNext", "Business Systems", "Integration"],
                   iconBase:
                     "text-[hsl(var(--accent))] bg-[hsl(var(--accent))/0.15]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.5V11a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V9.5c1.2-.7 2-2 2-3.5a4 4 0 0 0-4-4Z" />
-                      <path d="M8 14v.5" />
-                      <path d="M16 14v.5" />
-                      <path d="M12 14v8" />
-                      <path d="M8 18h8" />
-                    </svg>
-                  ),
+                  iconSvg: (<Network size={24} />),
                 },
               ].map((card, i) => {
-                const dynamicContent = buildAreaContent[i];
-                const metadata =
-                  dynamicContent?.metadata &&
-                  typeof dynamicContent.metadata === "object" &&
-                  !Array.isArray(dynamicContent.metadata)
-                    ? (dynamicContent.metadata as { tags?: unknown })
-                    : undefined;
-                const tags = Array.isArray(metadata?.tags)
-                  ? metadata.tags.filter(
-                      (tag): tag is string => typeof tag === "string",
-                    )
-                  : card.tags;
+                const tags = card.tags;
                 const pattern = getCardPattern(i);
                 return (
                   <motion.div
@@ -614,14 +543,14 @@ export default function About({
                     </div>
 
                     <span className="absolute top-4 right-4 text-[0.58rem] font-bold px-2 py-1 bg-[hsl(var(--muted))] text-[hsl(var(--muted-foreground))] rounded-md">
-                      {dynamicContent?.subtitle || card.phase}
+                      {card.phase}
                     </span>
 
                     <h3 className="text-base font-bold text-[hsl(var(--foreground))] mb-1.5">
-                      {dynamicContent?.title || card.title}
+                      {card.title}
                     </h3>
                     <p className="text-[0.82rem] leading-relaxed text-[hsl(var(--muted-foreground))] mb-3">
-                      {dynamicContent?.content || card.desc}
+                      {card.desc}
                     </p>
 
                     <div className="flex flex-wrap gap-1.5 mt-auto">
@@ -666,12 +595,10 @@ export default function About({
                 Open for opportunities
               </span>
               <h3 className="mt-2.5 mb-1.5 text-[clamp(1rem,2.2vw,1.3rem)] font-extrabold tracking-[-0.025em] text-[hsl(var(--foreground))] leading-tight">
-                Let&apos;s build reliable software and business systems.
+                Let&apos;s build dependable, secure enterprise systems.
               </h3>
               <p className="text-[0.86rem] leading-relaxed text-[hsl(var(--muted-foreground))]">
-                If you need practical engineering with strong ownership,
-                I&apos;m available for selective collaborations and full-time
-                roles.
+                I welcome conversations about infrastructure, security, enterprise technology and partnerships through Sufrone.
               </p>
             </div>
 
@@ -692,20 +619,7 @@ export default function About({
             </div>
           </motion.section>
 
-          {/* 7. GitHub Activity */}
-          <motion.section
-            className="min-w-0"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            transition={scrollRevealTransition}
-          >
-            <GitHubStatsWidget
-              fullWidth
-              initialStats={initialData?.githubStats}
-            />
-          </motion.section>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4 text-sm shadow-sm"><span className="text-[hsl(var(--muted-foreground))]">Earlier software and open-source work remains part of my engineering background.</span><Link href="/portfolio" className="inline-flex items-center gap-2 font-bold text-[hsl(var(--foreground))]">Explore the work archive <ArrowUpRight size={16} /></Link></div>
         </div>
       </article>
     </AnimatedPage>

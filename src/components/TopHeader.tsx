@@ -8,11 +8,11 @@ import { cn } from '@/lib/utils'
 import { navIndicatorTransition, buttonTap } from '@/lib/motion'
 
 const NAV_ITEMS = [
-    { id: 'about', label: 'Overview', href: '/' },
-    { id: 'resume', label: 'CV', href: '/resume' },
-    { id: 'portfolio', label: 'Work', href: '/portfolio' },
-    { id: 'blog', label: 'Writing', href: '/blog' },
-    { id: 'nexus-log', label: 'Nexus Log', href: '/nexus-log' },
+    { id: 'overview', label: 'Overview', href: '/' },
+    { id: 'sufrone', label: 'Sufrone', href: '/sufrone' },
+    { id: 'portfolio', label: 'Ventures', href: '/portfolio' },
+    { id: 'blog', label: 'Perspectives', href: '/blog' },
+    { id: 'about', label: 'About', href: '/about' },
     { id: 'contact', label: 'Contact', href: '/contact' }
 ] as const
 
@@ -27,7 +27,7 @@ export default function TopHeader({ onProfileClick, profile }: { onProfileClick?
 
     const isNavItemActive = (item: typeof NAV_ITEMS[number]) => {
         if (item.href === '/') return pathname === '/'
-        return pathname.startsWith(item.href)
+        return pathname.startsWith(item.href) || (item.href === '/about' && pathname === '/resume') || (item.href === '/portfolio' && pathname.startsWith('/case-studies'))
     }
 
     return (
@@ -71,6 +71,7 @@ export default function TopHeader({ onProfileClick, profile }: { onProfileClick?
                             <Link
                                 key={item.id}
                                 href={item.href}
+                                aria-current={active ? 'page' : undefined}
                                 className={cn(
                                     "relative inline-flex items-center justify-center",
                                     "min-h-[2.35rem] px-3.5 py-2.5 rounded-full",

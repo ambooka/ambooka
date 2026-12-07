@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import {
   GraduationCap,
   MapPin,
@@ -52,16 +52,16 @@ export interface ProfileWidgetProps {
 const PROFILE_FACTS = [{ label: "Base", value: "Nairobi, Kenya" }];
 
 const CURRENT_FOCUS = [
-  "Software Engineering",
-  "Backend Systems",
-  "ERP & Infrastructure",
+  "Enterprise Infrastructure",
+  "Cybersecurity",
+  "Cloud & Systems",
 ];
 
 const EDUCATION = [
   {
     degree: "BSc Computer Science",
     school: "Maseno University",
-    year: "2020 - 2024",
+    year: "Graduated 2025",
     logo: "/assets/badges/maseno-university.png",
   },
   {
@@ -161,7 +161,7 @@ export default function ProfileWidget({
         <div className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[hsl(var(--accent))/0.12] text-[hsl(var(--accent))] shrink-0">
           <Rocket size={16} />
         </div>
-        <span>Build Profile & Education</span>
+        <span>Founder Profile & Education</span>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -169,7 +169,7 @@ export default function ProfileWidget({
           <div className="flex min-w-0 items-start gap-4 mb-4">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden shrink-0 border border-[hsl(var(--border))] shadow-md bg-[hsl(var(--card))]">
               <Image
-                src={profile.avatar_url || "/assets/images/my-avatar.jpg"}
+                src={profile.avatar_url || "/assets/images/my-avatar.jpg"} fallbackSrc="/assets/images/my-avatar.jpg"
                 alt={profile.full_name || "Avatar"}
                 width={64}
                 height={64}
@@ -180,7 +180,7 @@ export default function ProfileWidget({
             <div className="flex flex-col flex-1 min-w-0 pt-0.5">
               <div className="flex min-w-0 flex-wrap items-center gap-2 mb-1.5">
                 <span className="inline-flex items-center px-2.5 py-1 rounded-[6px] bg-[hsl(var(--accent))/0.1] text-[hsl(var(--accent))] text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                  Computer Science Graduate
+                  Founder · Sufrone
                 </span>
               </div>
               <h3 className="m-0 text-[1.1rem] sm:text-xl font-extrabold leading-tight tracking-tight text-[hsl(var(--foreground))] break-words">

@@ -88,7 +88,7 @@ ${
 ${blogSection}
 
 ## Professional Focus
-- **Focus**: Backend and full-stack software, payment integrations, ERP implementation, and IT infrastructure.
+- **Focus**: Enterprise infrastructure, cybersecurity, hybrid cloud and operational resilience. Software engineering and ERP integration are foundational capabilities used in building dependable systems.
 - **Production Base**: TypeScript, Python, Node.js, PostgreSQL, Redis, Docker, Linux, Nginx, and GitHub Actions.
 - **Evidence Policy**: Portfolio claims are limited to completed, résumé-backed work and public project evidence.
 
@@ -97,7 +97,7 @@ ${blogSection}
 - **Twitter**: @ambooka
 
 ## Hiring & Collaboration
-- **Keywords**: Hire Software Engineer Kenya, Backend Developer Nairobi, Full-Stack Engineer, IT Systems Administrator, Payment Integration Developer.
+- **Keywords**: Sufrone founder, enterprise infrastructure Kenya, network and systems engineering Nairobi, cybersecurity focus, IT systems administration.
 
 ---
 *This file is auto-generated from the Ambooka.dev database. Last updated: ${new Date().toISOString()}*

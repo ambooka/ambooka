@@ -35,7 +35,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Résumé of Abdulrahman Ambooka Msah: software delivery, payment integrations, IT infrastructure, ERP implementation, and applied computer vision.",
+    "Résumé of Abdulrahman Ambooka Msah: Sufrone founder, IT infrastructure, enterprise systems, networking and cybersecurity focus.",
 };
 
 export default async function ResumePage() {
@@ -105,7 +105,7 @@ export default async function ResumePage() {
     knowsAbout: skills.slice(0, 10).map((s) => s.name),
     worksFor: {
       "@type": "Organization",
-      name: "Bayina Academy",
+      name: "Bayinah Academy",
     },
   };
 

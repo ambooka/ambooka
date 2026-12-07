@@ -30,22 +30,25 @@ export class GitHubService {
     }
 
     async getRepositories(username: string, opts: { maxRepos?: number; sortBy?: string; includePrivate?: boolean } = {}): Promise<GitHubRepo[]> {
-        const per_page = Math.max(1, Math.min(100, opts.maxRepos || 100))
-        const sort = opts.sortBy || 'updated'
-
-        // If includePrivate is true we must use the authenticated endpoint /user/repos;
-        // note: this will return repos for the token owner — not arbitrary usernames.
-        const url = opts.includePrivate
-            ? `${this.base}/user/repos?per_page=${per_page}&sort=${encodeURIComponent(sort)}&visibility=all`
-            : `${this.base}/users/${encodeURIComponent(username)}/repos?per_page=${per_page}&sort=${encodeURIComponent(sort)}&type=public`
-
-        const res = await fetch(url, { headers: this.headers() })
-        if (!res.ok) {
-            const text = await res.text()
-            throw new Error(`GitHub API error ${res.status}: ${text}`)
+        const max = opts.maxRepos == null ? Infinity : Math.max(0, opts.maxRepos);
+        const sort = opts.sortBy || 'updated';
+        const result: GitHubRepo[] = [];
+        const seen = new Set<number>();
+        for(let page=1; result.length<max; page++){
+            const perPage = Math.min(100, max === Infinity ? 100 : Math.max(1,max));
+            const path = opts.includePrivate ? '/user/repos' : `/users/${encodeURIComponent(username)}/repos`;
+            const visibility = opts.includePrivate ? 'visibility=all' : 'type=public';
+            const url = `${this.base}${path}?per_page=${perPage}&page=${page}&sort=${encodeURIComponent(sort)}&${visibility}`;
+            const res = await fetch(url,{headers:this.headers()});
+            if(!res.ok) throw new Error(`GitHub API error ${res.status}`);
+            const rows = await res.json() as GitHubRepo[];
+            let added = 0;
+            for(const repo of rows){
+                if(!seen.has(repo.id)){seen.add(repo.id);result.push(repo);added++;}
+            }
+            if(rows.length<perPage || added===0 || (res.headers.get('Link') && !res.headers.get('Link')?.includes('rel="next"'))) break;
         }
-        const data = await res.json()
-        return data as GitHubRepo[]
+        return result.slice(0,max === Infinity ? result.length : max);
     }
 
     /**

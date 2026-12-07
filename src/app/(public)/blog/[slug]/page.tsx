@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {

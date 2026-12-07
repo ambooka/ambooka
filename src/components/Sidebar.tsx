@@ -17,7 +17,7 @@ import {
   X,
   Youtube,
 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { AnimatePresence, motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -79,7 +79,7 @@ interface SidebarProps {
 const PROFILE_SNAPSHOT = [
   { label: "Experience", value: "3+ years" },
   { label: "Specialty", value: "Backend + payments" },
-  { label: "Operations", value: "ERP + infrastructure" },
+  { label: "Operations", value: "Infrastructure & systems" },
 ];
 
 const CURRENT_STACK = ["Python", "TypeScript", "Node.js", "PostgreSQL"];
@@ -329,7 +329,7 @@ export default function Sidebar({
               {displayTitle}
             </strong>{" "}
             based in {profile.location || "Nairobi, Kenya"}, with experience
-            across shipped software, payment integrations, ERP systems, and IT infrastructure.
+            in enterprise IT, networking, identity and business systems, with a growing focus on cybersecurity.
           </p>
           <p
             className={cn(
@@ -352,7 +352,7 @@ export default function Sidebar({
             )}
           >
             <Image
-              src={profile.avatar_url || "/assets/images/my-avatar.jpg"}
+              src={profile.avatar_url || "/assets/images/my-avatar.jpg"} fallbackSrc="/assets/images/my-avatar.jpg"
               alt={profile.full_name}
               width={160}
               height={160}
@@ -641,10 +641,10 @@ export default function Sidebar({
                 isModal ? "gap-2 text-sm" : "gap-1.5 text-xs",
               )}
             >
-              <span>Software Engineering</span>
-              <span>Backend APIs & Payments</span>
-              <span>ERP & Business Systems</span>
-              <span>IT Infrastructure</span>
+              <span>Enterprise Infrastructure</span>
+              <span>Infrastructure Security</span>
+              <span>Identity & Access</span>
+              <span>Cloud & Systems</span>
             </div>
           </div>
 

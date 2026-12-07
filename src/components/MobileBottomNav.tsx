@@ -3,16 +3,16 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Briefcase, FileText, LayoutDashboard, MessageSquare, NotebookPen, Send } from 'lucide-react'
+import { Briefcase, FileText, LayoutDashboard, MessageSquare, Building2, Send } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { navIndicatorTransition } from '@/lib/motion'
 
 const NAV_ITEMS = [
-    { id: 'about', label: 'Overview', href: '/', icon: <LayoutDashboard size={20} /> },
-    { id: 'resume', label: 'CV', href: '/resume', icon: <FileText size={20} /> },
-    { id: 'portfolio', label: 'Work', href: '/portfolio', icon: <Briefcase size={20} /> },
-    { id: 'blog', label: 'Writing', href: '/blog', icon: <MessageSquare size={20} /> },
-    { id: 'nexus-log', label: 'Nexus Log', href: '/nexus-log', icon: <NotebookPen size={20} /> },
+    { id: 'overview', label: 'Overview', href: '/', icon: <LayoutDashboard size={20} /> },
+    { id: 'sufrone', label: 'Sufrone', href: '/sufrone', icon: <Building2 size={20} /> },
+    { id: 'portfolio', label: 'Ventures', href: '/portfolio', icon: <Briefcase size={20} /> },
+    { id: 'blog', label: 'Ideas', href: '/blog', icon: <MessageSquare size={20} /> },
+    { id: 'about', label: 'About', href: '/about', icon: <FileText size={20} /> },
     { id: 'contact', label: 'Contact', href: '/contact', icon: <Send size={20} /> }
 ] as const
 
@@ -25,7 +25,7 @@ export default function MobileBottomNav({ className = '' }: MobileBottomNavProps
 
     const isNavItemActive = (item: typeof NAV_ITEMS[number]) => {
         if (item.href === '/') return pathname === '/'
-        return pathname.startsWith(item.href)
+        return pathname.startsWith(item.href) || (item.href === '/about' && pathname === '/resume') || (item.href === '/portfolio' && pathname.startsWith('/case-studies'))
     }
 
     return (
@@ -52,6 +52,7 @@ export default function MobileBottomNav({ className = '' }: MobileBottomNavProps
                                     : "text-[hsl(var(--muted-foreground))] active:bg-[hsl(var(--muted))/0.7]"
                             )}
                             aria-label={item.label}
+                            aria-current={active ? 'page' : undefined}
                         >
                             <div className="relative flex h-8 w-11 items-center justify-center transition-all duration-300">
                                 {active && (

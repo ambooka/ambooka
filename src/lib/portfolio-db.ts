@@ -24,7 +24,7 @@ const toCategory = (category: string | null): ProjectCategory => {
   if (value.includes("backend") || value.includes("payment")) return "backend";
   if (value.includes("erp") || value.includes("enterprise")) return "enterprise";
   if (value.includes("vision") || value === "ml") return "ml";
-  if (value.includes("full") || value.includes("web") || value.includes("cms")) {
+  if (value === "frontend" || value.includes("full") || value.includes("web") || value.includes("cms")) {
     return "frontend";
   }
   return "devops";
@@ -73,9 +73,14 @@ export const fetchCompletedProjects = async (): Promise<Project[]> => {
     recruiterSummary:
       project.recruiter_summary || project.one_line || project.description || "",
   }));
-  const existing = records.length ? records : sourceProjects;
-  const priority = ["sufrone-education", "hebatullah-erpnext-implementation", "mpesa-payment-integration-library"];
-  return [educationProject, ...existing.filter(p => p.slug !== educationProject.slug)].map(p => ({...p, displayOrder: priority.includes(p.slug) ? priority.indexOf(p.slug) : 10 + p.displayOrder})).sort((a,b) => a.displayOrder-b.displayOrder);
+  const existing = records.length ? records.map(record => {
+    const reviewed = sourceProjects.find(project => project.slug === record.slug);
+    return reviewed ? {...record, category: reviewed.category, proof: {...reviewed.proof, ...record.proof, caseStudy: record.proof.caseStudy || reviewed.proof.caseStudy}} : record;
+  }) : sourceProjects;
+  const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", "sufrone-education", "hebatullah-erpnext-implementation", "mpesa-payment-integration-library"];
+  // Keep reviewed release projects visible even when the CMS returns only part of the collection.
+  const missingProjects = sourceProjects.filter(p => !existing.some(record => record.slug === p.slug));
+  return [educationProject, ...existing.filter(p => p.slug !== educationProject.slug), ...missingProjects].map(p => ({...p, featured: priority.includes(p.slug), displayOrder: priority.includes(p.slug) ? priority.indexOf(p.slug) : 10 + p.displayOrder})).sort((a,b) => a.displayOrder-b.displayOrder);
 };
 
 export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {
@@ -100,5 +105,10 @@ export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {
     results: asStringArray(study.results),
     futureImprovements: asStringArray(study.future_improvements),
   }));
-  return [educationCaseStudy, ...(records.length ? records : sourceStudies).filter(p => p.slug !== educationCaseStudy.slug)];
+  // Curated project-specific narratives supersede the old generic templates for reviewed slugs.
+  const existing = records.length ? records.map(record => sourceStudies.find(study=>study.slug===record.slug) || record) : sourceStudies;
+  const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", educationCaseStudy.slug];
+  const missing = sourceStudies.filter(study => !existing.some(record => record.slug === study.slug));
+  const rank = (slug: string) => priority.includes(slug) ? priority.indexOf(slug) : priority.length;
+  return [educationCaseStudy, ...existing.filter(p => p.slug !== educationCaseStudy.slug), ...missing].sort((a,b) => rank(a.slug)-rank(b.slug));
 };
