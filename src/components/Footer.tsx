@@ -15,10 +15,9 @@ import {
 const NAV_LINKS = [
   { label: "Overview", href: "/" },
   { label: "Sufrone", href: "/sufrone" },
-  { label: "CV", href: "/resume" },
-  { label: "Work", href: "/portfolio" },
-  { label: "Insights", href: "/blog" },
-  { label: "Direction", href: "/direction" },
+  { label: "Ventures", href: "/portfolio" },
+  { label: "Perspectives", href: "/blog" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -123,7 +122,7 @@ export default function Footer({ profile }: { profile?: FooterProfile | null }) 
           {/* Status column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-widest text-[hsl(var(--muted-foreground))] mb-3">
-              Status
+              Connect
             </h4>
             <div className="space-y-3">
               <div className="flex items-center gap-2">

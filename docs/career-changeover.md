@@ -24,3 +24,6 @@ Do not merge, change DNS or production Supabase data, or deploy production funct
 
 ## Design continuity revision
 Following review, restore the main branch dashboard composition, animated navigation, profile drawer, original spacing, visual depth and shared utility controls. The new founder venture panel and security-first proof use the incumbent design system rather than an editorial replacement. Restore interactive work browsing, while giving infrastructure cases priority. Earlier content changes and Sufrone/direction routes remain intact. No production merge.
+
+## Founder-first information architecture
+Reference patterns studied: https://piet.page/ (ventures and current work), https://rauchg.com/ (writing as a first-class surface), https://patrickcollison.com/ (personal intellectual direction), https://brianlovin.com/writing (organized writing). These are structural inspirations, not copied visual assets or biographies. New overview uses the existing glass/bento system, founder portrait, real Sufrone initiatives, strategic principles, current published writing and a contact pathway. Education and work history move to About; /resume is retained. /direction is a public vision rather than dated study plan. Existing case studies and interactive work archive remain available. No fake testimonials, funding, team size or business metrics.
