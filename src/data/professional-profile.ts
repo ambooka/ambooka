@@ -1,4 +1,5 @@
 export const PROFESSIONAL_TITLE = "Software Developer | ERPNext/Frappe & Systems Integration";
+export const FOUNDER_TITLE = "Founder & Chief Systems Architect";
 export const CURRENT_ROLE = "IT Administrator";
 export const PROFESSIONAL_SUMMARY = "Software developer and Computer Science graduate building custom ERPNext/Frappe applications, backend APIs and connected web experiences. Started Sufrone as a part-time independent software and systems integration practice. Experience includes ERPNext implementation, production M-Pesa integration and operational IT support.";
 export const PROFESSIONAL_SCOPE = "Custom business applications, ERPNext/Frappe development and APIs that connect day-to-day operations.";

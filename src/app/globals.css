@@ -352,7 +352,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 0px solid hsl(var(--ring));
+  outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
 
@@ -656,3 +656,11 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* Public portfolio refinement: preserve the existing theme tokens and bento system. */
+body:has(.portfolio-refined)::before { animation: none; opacity: .65; }
+.portfolio-refined :where(a, button, summary):focus-visible { outline: 2px solid hsl(var(--foreground)); outline-offset: 3px; }
+.portfolio-refined [data-page="about"] .dashboard-grid { gap: 1.25rem; }
+@media (min-width: 768px) { .portfolio-refined main { padding-bottom: 5rem; } }
+
+.portfolio-refined [id$='-title'], .portfolio-refined #selected-work { scroll-margin-top: 112px; }

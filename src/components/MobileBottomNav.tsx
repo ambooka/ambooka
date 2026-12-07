@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { navIndicatorTransition } from '@/lib/motion'
 
 const NAV_ITEMS = [
-    { id: 'about', label: 'Overview', href: '/', icon: <LayoutDashboard size={20} /> },
+    { id: 'about', label: 'Home', href: '/', icon: <LayoutDashboard size={20} /> },
     { id: 'resume', label: 'CV', href: '/resume', icon: <FileText size={20} /> },
     { id: 'portfolio', label: 'Work', href: '/portfolio', icon: <Briefcase size={20} /> },
     { id: 'blog', label: 'Writing', href: '/blog', icon: <MessageSquare size={20} /> },
@@ -52,6 +52,7 @@ export default function MobileBottomNav({ className = '' }: MobileBottomNavProps
                                     : "text-[hsl(var(--muted-foreground))] active:bg-[hsl(var(--muted))/0.7]"
                             )}
                             aria-label={item.label}
+                            aria-current={active ? "page" : undefined}
                         >
                             <div className="relative flex h-8 w-11 items-center justify-center transition-all duration-300">
                                 {active && (
@@ -70,7 +71,7 @@ export default function MobileBottomNav({ className = '' }: MobileBottomNavProps
                             </div>
 
                             <span className={cn(
-                                    "max-w-full truncate px-0.5 text-[9px] font-bold tracking-tight transition-all duration-300 min-[390px]:text-[10px]",
+                                    "max-w-full truncate px-0.5 text-[10px] font-semibold tracking-tight transition-all duration-300 min-[390px]:text-[10px]",
                                     active ? "opacity-100" : "opacity-75"
                             )}>
                                 {item.label}

@@ -1,7 +1,7 @@
 "use client";
 
 import SufroneShowcase from "@/components/SufroneShowcase";
-import { statusLegend } from "@/data/professional-projects";
+import { statusLegend, categoryLabels } from "@/data/professional-projects";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -93,10 +93,7 @@ const defaultGithubConfig = {
 };
 
 const getProjectImage = (repo: GitHubRepo): string => {
-  if (repo.homepage) {
-    return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
-  }
-  return "https://opengraph.githubassets.com/1/torvalds/reddit-news";
+  return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
 };
 
 // --- Portfolio Component ---
@@ -153,6 +150,7 @@ export default function Portfolio({
   allProjects = [],
 }: PortfolioProps) {
   const [filter, setFilter] = useState("all");
+  const [workFilter, setWorkFilter] = useState("all");
   const [loading, setLoading] = useState(!initialProjects);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -264,10 +262,13 @@ export default function Portfolio({
 
   const totalPages = Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE);
 
+  const otherProjects = allProjects.filter(project => project.slug !== "sufrone-education" && !featuredProjects.some(featured => featured.featured && featured.slug === project.slug));
   const visibleFeaturedProjects = featuredProjects
     .filter((project) => project.featured && project.slug !== "sufrone-education")
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .slice(0, FEATURED_LIMIT);
+  const workCategories = Array.from(new Set(otherProjects.map(project => project.category)));
+  const filteredWork = otherProjects.filter(project => workFilter === "all" || project.category === workFilter);
 
   const filterOptions = [
     { value: "all", label: "All" },
@@ -289,20 +290,21 @@ export default function Portfolio({
         data-page="portfolio"
       >
         <motion.header
-          className="mb-8"
+          className="mb-8 rounded-[24px] border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.9] p-6 md:p-10"
           variants={fadeUp}
           initial="hidden"
           animate="visible"
           transition={scrollRevealTransition}
         >
           <h1 className="text-3xl font-extrabold text-[hsl(var(--foreground))] tracking-[-0.03em] relative inline-block pb-3">
-            Portfolio
+            Selected engineering work
             <div className="absolute bottom-0 left-0 w-10 h-1 rounded-full bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(var(--secondary))]" />
           </h1>
           <p className="mt-4 text-[0.94rem] leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[600px]">
             Selected development and implementation work with clear business context,
             implementation details, and verifiable outcomes.
           </p>
+          <div className="mt-5 flex flex-wrap gap-2">{[{href:"#featured-work-title",label:"Case studies"},{href:"#projects-title",label:"Project collection"},{href:"#repo-archive-title",label:"GitHub archive"}].filter(item => item.href !== "#projects-title" || otherProjects.length > 0).filter(item => item.href !== "#featured-work-title" || visibleFeaturedProjects.length > 0).filter(item => item.href !== "#repo-archive-title" || projects.length > 0).map(item => <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--muted))/0.4] px-4 text-sm font-semibold">{item.label}<ArrowUpRight size={14}/></a>)}</div>
         </motion.header>
 
         <SufroneShowcase />
@@ -459,7 +461,7 @@ export default function Portfolio({
           </section>
         )}
 
-        {allProjects.length > 0 && (
+        {otherProjects.length > 0 && (
           <section className="mb-14" aria-labelledby="projects-title">
             <div className="mb-6 flex flex-col gap-2">
               <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[hsl(var(--accent))]">
@@ -472,11 +474,11 @@ export default function Portfolio({
                 Projects
               </h3>
               <p className="max-w-[760px] text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">
-                The complete project collection, managed from the portfolio
-                database, alongside reviewed release content.
+                Additional reviewed work beyond the featured case studies.
               </p>
             </div>
 
+            <div className="flex flex-wrap gap-2 mb-5" aria-label="Filter projects">{["all", ...workCategories].map(category => <button type="button" key={category} aria-pressed={workFilter === category} onClick={() => setWorkFilter(category)} className={cn("rounded-full border border-[hsl(var(--border))] min-h-11 px-4 text-sm", workFilter === category ? "bg-[hsl(var(--primary))] text-white" : "bg-[hsl(var(--card))]")}>{category === "all" ? "All projects" : categoryLabels[category as keyof typeof categoryLabels]}</button>)}</div>
             <motion.div
               className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
               variants={staggerContainer}
@@ -484,7 +486,7 @@ export default function Portfolio({
               animate="visible"
               data-testid="project-list"
             >
-              {allProjects
+              {filteredWork
                 .slice()
                 .sort((a, b) => a.displayOrder - b.displayOrder)
                 .map((project, index) => {
@@ -510,7 +512,7 @@ export default function Portfolio({
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-[0.62rem] font-bold uppercase tracking-widest text-[hsl(var(--muted-foreground))]">
                           <CheckCircle2 size={12} className="text-emerald-500" />
-                          Completed
+                          {statusLegend[project.status]}
                         </span>
                       </div>
 
@@ -569,7 +571,7 @@ export default function Portfolio({
           </section>
         )}
 
-        {projects.length > 0 && (
+        {(projects.length > 0 || loading || error) && (
         <section aria-labelledby="repo-archive-title">
           <div className="flex flex-col gap-2 mb-6">
             <span className="text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[hsl(var(--accent))]">
@@ -582,7 +584,7 @@ export default function Portfolio({
               Repository Archive
             </h3>
             <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[760px]">
-              A live archive of public and private development work,
+              A live archive of public development work,
               experiments, and ongoing builds. Featured work above is the
               curated professional layer.
             </p>
@@ -596,7 +598,8 @@ export default function Portfolio({
                 type="text"
                 placeholder="Search by name, tech or description..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { setSearchQuery(e.target.value); setCurrentPage(1); }}
+                aria-label="Search repositories"
                 className="w-full bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-full py-3 pl-12 pr-4 focus:outline-none focus:border-[hsl(var(--accent))] focus:ring-2 focus:ring-[hsl(var(--accent)/0.2)] transition-all shadow-sm text-[hsl(var(--foreground))] placeholder:text-[hsl(var(--muted-foreground))]"
               />
             </div>
@@ -643,6 +646,7 @@ export default function Portfolio({
                 initial="hidden"
                 animate="visible"
               >
+                {paginatedProjects.length === 0 && <p className="col-span-full p-6 text-sm text-[hsl(var(--muted-foreground))]">No repositories match your search.</p>}
                 {paginatedProjects.map((repo, index) => {
                   const pattern = getCardPattern(index);
                   return (
@@ -656,7 +660,7 @@ export default function Portfolio({
                         )}
                       >
                         {/* Image Header with Overlay */}
-                        <div className="relative h-56 overflow-hidden bg-[hsl(var(--muted))]">
+                        <div className="relative h-36 overflow-hidden bg-[hsl(var(--muted))]">
                           <Image
                             src={repo.image}
                             alt={repo.title}
@@ -741,12 +745,12 @@ export default function Portfolio({
                           </div>
 
                           <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] line-clamp-3 mb-6 flex-1 opacity-90">
-                            {repo.description ||
-                              "Integrating complex systems with elegant solutions. This project showcases scalable architecture and modern engineering practices."}
+                            {repo.description || "No repository description provided."}
                           </p>
 
                           {/* Actions */}
                           <div className="flex gap-2.5 mt-auto">
+                            {!repo.isPrivate && <button type="button" onClick={()=>openProject(repo)} className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[hsl(var(--border))] px-3 text-xs font-semibold" aria-label={"Read README for "+repo.title}><EyeIcon size={15}/></button>}
                             {!repo.isPrivate ? (
                               <a
                                 href={repo.url}

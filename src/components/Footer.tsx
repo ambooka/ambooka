@@ -13,7 +13,7 @@ import {
 } from "@/lib/motion";
 
 const NAV_LINKS = [
-  { label: "Overview", href: "/" },
+  { label: "Home", href: "/" },
   { label: "CV", href: "/resume" },
   { label: "Work", href: "/portfolio" },
   { label: "Writing", href: "/blog" },

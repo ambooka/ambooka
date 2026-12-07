@@ -156,7 +156,7 @@ export default function ProfileWidget({
   };
 
   return (
-    <article className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4 shadow-md backdrop-blur-xl transition-all hover:border-[hsl(var(--border))] hover:shadow-lg sm:p-5">
+    <article className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4 shadow-sm backdrop-blur-xl transition-colors hover:border-[hsl(var(--primary)/0.4)] sm:p-5">
       <div className="flex items-center gap-3 mb-3.5 text-xs font-extrabold tracking-widest uppercase text-[hsl(var(--foreground))]">
         <div className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[hsl(var(--accent))/0.12] text-[hsl(var(--accent))] shrink-0">
           <Rocket size={16} />
@@ -167,7 +167,7 @@ export default function ProfileWidget({
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex min-w-0 flex-col">
           <div className="flex min-w-0 items-start gap-4 mb-4">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden shrink-0 border border-[hsl(var(--border))] shadow-md bg-[hsl(var(--card))]">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] overflow-hidden shrink-0 border border-[hsl(var(--border))] shadow-md bg-[hsl(var(--card))]">
               <Image
                 src={profile.avatar_url || "/assets/images/my-avatar.jpg"}
                 alt={profile.full_name || "Avatar"}

@@ -18,9 +18,9 @@ export default function UtilityBar({ resumeTrigger = 0 }: UtilityBarProps) {
       {/* Floating pill — trigger buttons inside backdrop-blur container */}
       <div
         className={cn(
-          "hidden md:flex fixed z-[1050]",
-          "md:right-5 md:top-1/2 md:-translate-y-1/2 md:bottom-auto",
-          "right-4 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] md:bottom-auto",
+          "flex fixed z-[1050]",
+          "md:right-4 md:top-auto md:bottom-6",
+          "right-4 bottom-[calc(5.6rem+env(safe-area-inset-bottom))]",
           "flex-row items-center gap-1.5 md:flex-col md:gap-3",
           "origin-bottom-right md:origin-center",
           "p-1.5 rounded-2xl md:p-2.5",
@@ -30,7 +30,7 @@ export default function UtilityBar({ resumeTrigger = 0 }: UtilityBarProps) {
         )}
       >
         {/* Resume trigger */}
-        <div className="relative group">
+        <div className="relative group hidden md:block">
           <button
             onClick={() => window.dispatchEvent(new Event("open-resume-modal"))}
             aria-label="View and Print Resume"
@@ -51,7 +51,7 @@ export default function UtilityBar({ resumeTrigger = 0 }: UtilityBarProps) {
         </div>
 
         {/* Separator */}
-        <div className="h-6 w-px bg-[hsl(var(--border))] md:h-px md:w-6" />
+        <div className="hidden md:block h-px w-6 bg-[hsl(var(--border))]" />
 
         {/* Assistant Chat trigger */}
         <div className="relative group">
