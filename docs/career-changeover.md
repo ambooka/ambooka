@@ -36,3 +36,6 @@ Reviewed metadata for 27 public personal repositories, READMEs and source paths 
 
 ### Case-study finalization
 Replaced generic templates for seven reviewed projects with distinct problem, architecture, implementation, evidence limitations, results and next steps. Sufrone Education retains its existing specific write-up. Source narratives override stale generic CMS entries only for known reviewed slugs. New builds are presented as showcases without invented case studies. Future canonical-domain switching and database/assistant deployment remain release tasks, not applied to production.
+
+### Company product routing
+Primary Education product links go to Sufrone's /marketplace/sufrone-education page (verified in company source), with the existing hosted demo and portfolio case study as secondary actions. Infrastructure and mail link to /managed-technology rather than a personal portfolio anchor. Ziada links to the company homepage pending a verified dedicated public product route. Other original projects retain their source links; no undocumented product URLs are invented. Live company routes were not independently reachable during review.

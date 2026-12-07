@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { SUFRONE_DESCRIPTION } from "@/data/professional-profile";
+import { SUFRONE_LINKS } from "@/data/sufrone-links";
 import styles from "./sufrone-showcase.module.css";
 
 // THESIS: Lead with inspectable work and the developer's contribution.
@@ -17,7 +18,7 @@ export default function SufroneShowcase({ detail = false }: { detail?: boolean }
    <p className={styles.lead}>School operations, connected.<br/>Built on ERPNext and Frappe.</p>
    <p>I developed custom Frappe apps that connect academic records, fees and school workflows with a website and parent/staff experiences. Bayinah Academy is the demonstration use case.</p>
    <dl className={styles.facts}><div><dt>My work</dt><dd>Python business logic, DocTypes, permissions, workflows, reports and APIs.</dd></div><div><dt>Core approach</dt><dd>Separate custom apps and additive migrations; upstream source stays unchanged.</dd></div></dl>
-   <div className={styles.actions}>{!detail && <Link className={styles.primary} href="/case-studies/sufrone-education">Explore the case study <ArrowRight size={17}/></Link>}<a className={styles.secondary} href="https://education.sufrone.com" target="_blank" rel="noopener noreferrer">Try the school demo <ArrowUpRight size={17}/><span className={styles.sr}> (opens in a new tab)</span></a></div>
+   <div className={styles.actions}><a className={styles.primary} href={SUFRONE_LINKS.education} target="_blank" rel="noopener noreferrer">Explore Sufrone Education <ArrowUpRight size={17}/></a>{!detail && <Link className={styles.secondary} href="/case-studies/sufrone-education">Engineering case study <ArrowRight size={17}/></Link>}<a className={styles.secondary} href={SUFRONE_LINKS.educationDemo} target="_blank" rel="noopener noreferrer">Try the school demo <ArrowUpRight size={17}/><span className={styles.sr}> (opens in a new tab)</span></a></div>
    <p className={styles.note}>Fictional records · Source private · Active development</p>
   </div>
   <figure className={styles.visual}>

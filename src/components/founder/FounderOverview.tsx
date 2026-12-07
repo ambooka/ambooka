@@ -8,10 +8,12 @@ import AnimatedPage from "@/components/AnimatedPage";
 import styles from "./overview.module.css";
 
 export type FounderPost = { title: string; slug: string; published_at: string | null; category: string | null };
+import { SUFRONE_LINKS } from "@/data/sufrone-links";
+
 const initiatives = [
- { name: "Infrastructure & hosting", status: "Existing work", description: "The operational foundation: Linux hosting, networks and dependable service delivery.", image: "/icons/3d/cloud-server.png", icon: Server, href: "/sufrone#infrastructure" },
- { name: "Mail infrastructure", status: "Self-hosted systems", description: "Independent business email infrastructure, delivery and service administration.", image: "/icons/3d/data-flow.png", icon: Mail, href: "/sufrone#mail" },
- { name: "Sufrone Education", status: "Hosted demonstration", description: "Custom applications, APIs and role-aware workflows for connected school operations.", image: "/images/education/school-erp.png", icon: GraduationCap, href: "/case-studies/sufrone-education" },
+ { name: "Infrastructure & hosting", status: "Existing work", description: "The operational foundation: Linux hosting, networks and dependable service delivery.", image: "/icons/3d/cloud-server.png", icon: Server, href: SUFRONE_LINKS.infrastructure },
+ { name: "Mail infrastructure", status: "Self-hosted systems", description: "Independent business email infrastructure, delivery and service administration.", image: "/icons/3d/data-flow.png", icon: Mail, href: SUFRONE_LINKS.mail },
+ { name: "Sufrone Education", status: "Hosted demonstration", description: "Custom applications, APIs and role-aware workflows for connected school operations.", image: "/images/education/school-erp.png", icon: GraduationCap, href: SUFRONE_LINKS.education },
 ];
 const principles = [
  { title:"Reliability over complexity", Icon:Layers3, text:"Choose systems that can be operated, maintained and recovered." },
@@ -67,7 +69,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
 
   <motion.section {...reveal} className={styles.section} aria-labelledby="initiatives-heading">
    <div className={styles.sectionHeader}><div><p className={styles.kicker}>01 / BUILDING</p><h2 id="initiatives-heading">What I'm building</h2><p className={styles.body}>Sufrone initiatives grounded in practical work.</p></div><Link href="/sufrone" className={styles.inlineLink}>Explore the venture <ArrowUpRight size={16}/></Link></div>
-   <div className={styles.initiativeGrid}>{initiatives.map(({name,status,description,image,icon:Icon,href},i)=><motion.article key={name} className={styles.initiative} whileHover={reduced?undefined:{y:-4}}><Link href={href} className={styles.initiativeLink}><div className={`${styles.initiativeArt} ${i===2?styles.screenshot:""}`}><Image src={image} alt={i===2?"Sufrone Education hosted demonstration screen":""} fill sizes="(max-width: 650px) 90vw, 31vw"/><span className={styles.artIcon}><Icon size={18}/></span><span className={styles.artArrow}><ArrowUpRight size={19}/></span></div><div className={styles.initiativeCopy}><p className={styles.status}>{status}</p><h3>{name}</h3><p className={styles.body}>{description}</p></div></Link></motion.article>)}</div>
+   <div className={styles.initiativeGrid}>{initiatives.map(({name,status,description,image,icon:Icon,href},i)=><motion.article key={name} className={styles.initiative} whileHover={reduced?undefined:{y:-4}}><a href={href} target="_blank" rel="noopener noreferrer" className={styles.initiativeLink}><div className={`${styles.initiativeArt} ${i===2?styles.screenshot:""}`}><Image src={image} alt={i===2?"Sufrone Education hosted demonstration screen":""} fill sizes="(max-width: 650px) 90vw, 31vw"/><span className={styles.artIcon}><Icon size={18}/></span><span className={styles.artArrow}><ArrowUpRight size={19}/></span></div><div className={styles.initiativeCopy}><p className={styles.status}>{status}</p><h3>{name}</h3><p className={styles.body}>{description}</p></div></a></motion.article>)}</div>
   </motion.section>
 
   <motion.div {...reveal} className={styles.lowerGrid}>

@@ -2,6 +2,7 @@
 
 import { repositoryShowcase } from "@/data/repository-showcase";
 import RepositoryShowcaseCard from "@/components/founder/RepositoryShowcaseCard";
+import { SUFRONE_LINKS } from "@/data/sufrone-links";
 import SufroneShowcase from "@/components/SufroneShowcase";
 import { categoryLabels, statusLegend } from "@/data/professional-projects";
 import { useState, useEffect, useMemo } from "react";
@@ -385,12 +386,13 @@ export default function Portfolio({
                       </div>
 
                       <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                        {project.slug === "sufrone-education" && <a href={SUFRONE_LINKS.education} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[hsl(var(--accent))] px-3 py-2 text-[0.68rem] font-bold uppercase tracking-wider text-white">View product <ArrowUpRight size={13}/></a>}
                         {project.proof.caseStudy && (
                           <Link
                             href={project.proof.caseStudy}
                             className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[hsl(var(--accent))] px-3 py-2 text-[0.68rem] font-bold uppercase tracking-wider text-white"
                           >
-                            Case Study <ArrowUpRight size={13} />
+                            {project.slug === "sufrone-education" ? "Engineering case study" : "Case Study"} <ArrowUpRight size={13} />
                           </Link>
                         )}
                         {project.proof.github && (
