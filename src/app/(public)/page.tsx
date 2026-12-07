@@ -223,7 +223,7 @@ export default async function DashboardPage() {
     technologies,
     githubStats: githubStats ?? undefined,
     projectCount: reviewedProjects.length || projectsCountResult.count || 0,
-    caseStudyCount: (caseStudiesCountResult.count || 0) + 1,
+    caseStudyCount: caseStudiesCountResult.error ? undefined : (caseStudiesCountResult.count || 0) + 1,
     featuredProjects: reviewedProjects.filter(project => project.featured),
     buildAreas: buildAreasResult.data || [],
     proofStats: proofStatsResult.data || [],

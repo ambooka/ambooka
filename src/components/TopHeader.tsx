@@ -3,12 +3,12 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, NotebookPen, PanelLeft, Send } from 'lucide-react'
+import { Github, Linkedin, Moon, PanelLeft, Send, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { navIndicatorTransition, buttonTap } from '@/lib/motion'
 
 const NAV_ITEMS = [
-    { id: 'about', label: 'Overview', href: '/' },
+    { id: 'about', label: 'Home', href: '/' },
     { id: 'resume', label: 'CV', href: '/resume' },
     { id: 'portfolio', label: 'Work', href: '/portfolio' },
     { id: 'blog', label: 'Writing', href: '/blog' },
@@ -22,7 +22,7 @@ interface TopHeaderProfile {
     linkedin_url?: string | null
 }
 
-export default function TopHeader({ onProfileClick, profile }: { onProfileClick?: () => void; profile?: TopHeaderProfile | null }) {
+export default function TopHeader({ onProfileClick, profile, dark = false, onToggleTheme }: { onProfileClick?: () => void; profile?: TopHeaderProfile | null; dark?: boolean; onToggleTheme?: () => void }) {
     const pathname = usePathname()
 
     const isNavItemActive = (item: typeof NAV_ITEMS[number]) => {
@@ -37,7 +37,7 @@ export default function TopHeader({ onProfileClick, profile }: { onProfileClick?
                 "px-3 py-2.5 rounded-3xl",
                 "border border-[hsl(var(--border))]",
                 "bg-[hsl(var(--card))/0.82] backdrop-blur-xl",
-                "shadow-md"
+                "shadow-sm"
             )}>
                 {/* Logo */}
                 <div className="shrink-0">
@@ -71,6 +71,7 @@ export default function TopHeader({ onProfileClick, profile }: { onProfileClick?
                             <Link
                                 key={item.id}
                                 href={item.href}
+                                aria-current={active ? "page" : undefined}
                                 className={cn(
                                     "relative inline-flex items-center justify-center",
                                     "min-h-[2.35rem] px-3.5 py-2.5 rounded-full",
@@ -101,7 +102,7 @@ export default function TopHeader({ onProfileClick, profile }: { onProfileClick?
                         type="button"
                         whileTap={buttonTap}
                         className={cn(
-                            "hidden sm:inline-flex lg:hidden items-center gap-1.5",
+                            "inline-flex lg:hidden items-center gap-1.5",
                             "min-h-[2.45rem] px-3.5 py-2.5 rounded-full",
                             "border border-[hsl(var(--border))] bg-[hsl(var(--foreground)/0.05)]",
                             "text-[hsl(var(--foreground))] text-[0.78rem] font-bold",
@@ -112,8 +113,12 @@ export default function TopHeader({ onProfileClick, profile }: { onProfileClick?
                         aria-label="Open profile panel"
                     >
                         <PanelLeft size={17} />
-                        <span className="max-[420px]:hidden">Profile</span>
+                        <span className="hidden sm:inline">Profile</span>
                     </motion.button>
+
+                    <button type="button" onClick={onToggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]">
+                        {dark ? <Sun size={18} /> : <Moon size={18} />}
+                    </button>
 
                     {/* Availability pill — hidden on small screens */}
                     <div className={cn(

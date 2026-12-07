@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { ArrowUpRight, FileText, Loader2 } from "lucide-react";
+import Link from "next/link";
 import { supabase } from "@/integrations/supabase/client";
 import GitHubStatsWidget from "@/components/widgets/GitHubStatsWidget";
 import FeaturedWorkWidget from "@/components/widgets/FeaturedWorkWidget";
@@ -16,6 +17,7 @@ import { getCardPattern } from "@/lib/design-patterns";
 import {
   PROFESSIONAL_SCOPE,
   PROFESSIONAL_TITLE,
+  FOUNDER_TITLE,
 } from "@/data/professional-profile";
 import {
   fadeUp,
@@ -275,8 +277,8 @@ export default function About({
               "relative overflow-hidden p-6 rounded-2xl",
               "border border-[hsl(var(--border))]",
               "bg-[hsl(var(--card))/0.8] backdrop-blur-xl",
-              "shadow-md",
-              "lg:grid lg:grid-cols-[1fr_auto] lg:gap-5 lg:items-center max-sm:p-4 max-sm:mb-8",
+              "shadow-sm",
+              "lg:grid lg:grid-cols-[1fr_auto] lg:gap-6 lg:items-center max-sm:p-4",
             )}
           >
             {/* Decorative background glow */}
@@ -288,22 +290,19 @@ export default function About({
             >
               <motion.h1
                 variants={staggerChild}
-                className="!text-[1.75rem] sm:!text-3xl lg:!text-4xl font-extrabold mb-3 leading-tight tracking-tight text-[hsl(var(--foreground))]"
+                className="!text-[1.85rem] sm:!text-3xl lg:!text-4xl font-bold mb-2 leading-tight tracking-tight text-[hsl(var(--foreground))]"
               >
-                <span className="bg-gradient-to-br from-[hsl(var(--accent))] to-[hsl(var(--secondary))] bg-clip-text text-transparent">
-                  {PROFESSIONAL_TITLE}
-                </span>
+                {personalInfo?.full_name || "Msah Ambooka Abdulrahman"}
               </motion.h1>
 
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1 sm:mt-2">
                 <p className="text-[0.8rem] md:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
-                  {PROFESSIONAL_TITLE} •
-                  <span className="text-[hsl(var(--accent))] font-semibold ml-1">
-                    {PROFESSIONAL_SCOPE}
-                  </span>
+                  <span className="block font-semibold text-[hsl(var(--foreground))]">{FOUNDER_TITLE} · <a href="https://sufrone.com" className="underline underline-offset-4">Sufrone</a></span>
+                  <span className="block mt-1">{PROFESSIONAL_TITLE}</span>
+                  <span className="block mt-2 max-w-[68ch]">{PROFESSIONAL_SCOPE}</span>
                 </p>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[hsl(var(--accent))]/10 to-[hsl(var(--secondary))]/10 border border-[hsl(var(--accent))]/20 text-[9px] font-bold text-[hsl(var(--accent))] uppercase tracking-wider">
-                  <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent))] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent))]" />
                   {PROFESSIONAL_FOCUS}
                 </div>
               </div>
@@ -317,6 +316,10 @@ export default function About({
                     {area}
                   </span>
                 ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link href="/portfolio" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[hsl(var(--primary))] px-4 py-2 text-sm font-semibold !text-white">Explore work <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href="/resume" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[hsl(var(--border))] px-4 py-2 text-sm font-semibold"><FileText size={15} aria-hidden="true" /> View CV</Link>
               </div>
             </motion.div>
 
@@ -381,11 +384,7 @@ export default function About({
                       </svg>
                     )}
                     <span className="text-xl md:text-2xl font-extrabold text-[hsl(var(--foreground))]">
-                      {stat.counter ? (
-                        <StatCounter value={stat.value as number} />
-                      ) : (
-                        stat.value
-                      )}
+                      {stat.counter ? (Number(stat.value) > 0 ? <StatCounter value={stat.value as number} /> : "—") : stat.value}
                     </span>
                   </div>
                   <span className="block mt-1 text-[0.64rem] tracking-widest uppercase font-bold text-[hsl(var(--muted-foreground))]">
@@ -450,7 +449,7 @@ export default function About({
               "relative overflow-hidden p-6 lg:p-7 rounded-2xl",
               "border border-[hsl(var(--border))]",
               "bg-[hsl(var(--card))/0.8] backdrop-blur-xl",
-              "shadow-md text-left",
+              "shadow-sm text-left",
             )}
             variants={fadeUp}
             initial="hidden"
@@ -701,10 +700,10 @@ export default function About({
             viewport={defaultViewport}
             transition={scrollRevealTransition}
           >
-            <GitHubStatsWidget
-              fullWidth
-              initialStats={initialData?.githubStats}
-            />
+            <details className="rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4">
+              <summary className="cursor-pointer text-sm font-semibold">GitHub activity &amp; engineering archive</summary>
+              <div className="mt-4"><GitHubStatsWidget fullWidth initialStats={initialData?.githubStats} /></div>
+            </details>
           </motion.section>
         </div>
       </article>

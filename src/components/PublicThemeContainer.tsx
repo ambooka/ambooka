@@ -58,9 +58,16 @@ export default function PublicThemeContainer({ children, profile }: { children: 
         return () => { document.body.style.overflow = previousOverflow }
     }, [isProfileOpen])
 
+    useEffect(() => {
+        const mq = window.matchMedia("(min-width: 1024px)");
+        const close = () => { if (mq.matches) setIsProfileOpen(false); };
+        mq.addEventListener("change", close);
+        return () => mq.removeEventListener("change", close);
+    }, []);
+
     return (
         <div className={cn(
-            "w-full min-h-screen relative",
+            "portfolio-refined w-full min-h-screen relative",
             "opacity-100",
             "transition-opacity duration-200"
         )}>
@@ -68,7 +75,7 @@ export default function PublicThemeContainer({ children, profile }: { children: 
                 resumeTrigger={resumeTrigger}
             />
 
-            <TopHeader profile={profile} onProfileClick={() => setIsProfileOpen(true)} />
+            <TopHeader profile={profile} onProfileClick={() => setIsProfileOpen(true)} dark={theme === "premium-dark"} onToggleTheme={() => setTheme(t => t === "premium-dark" ? "premium-light" : "premium-dark")} />
 
             <main id="main-content" className="w-full pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-12 pt-4 mb-8 px-3 sm:px-4 md:px-6 lg:px-8 flex justify-center">
                 <div className="w-full max-w-[1440px]">
@@ -85,7 +92,7 @@ export default function PublicThemeContainer({ children, profile }: { children: 
             <MobileBottomNav className="public-mobile-nav" />
 
             {/* Mobile Profile Modal Overlay */}
-            <div className="md:hidden">
+            <div className="lg:hidden">
                 <Sidebar
                     isModal={true}
                     isOpen={isProfileOpen}
