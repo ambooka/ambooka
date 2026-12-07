@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { SUFRONE_DESCRIPTION } from "@/data/professional-profile";
+import { ContactBand, FocusGrid, SectionHeading } from "@/components/founder/FounderSections";
+import styles from "@/components/founder/founder.module.css";
+
+export const metadata: Metadata = { title: "Sufrone", description: SUFRONE_DESCRIPTION };
+
+const work = [
+  { title: "Hosting & mail infrastructure", status: "Existing work", detail: "Self-hosted services, containerized mail infrastructure, DNS and practical systems operation." },
+  { title: "Sufrone Education", status: "Hosted demonstration · active development", detail: "A business-system demonstration connecting academic and school operations, built on ERPNext and Frappe with fictional records.", href: "/case-studies/sufrone-education" },
+  { title: "Managed enterprise infrastructure", status: "Developing capability", detail: "A planned service direction around reliable networks, systems administration, managed hosting and backup." },
+  { title: "Infrastructure security & resilience", status: "Developing capability", detail: "Identity, monitoring, hardening and recovery as the basis for future security services." },
+  { title: "Edge & critical systems", status: "Long-term research direction", detail: "Explore secure device management, industrial networks and operational technology as experience and opportunities grow." },
+];
+
+export default function SufronePage() {
+  return <article className={styles.page}>
+    <header className={styles.subpageHeader}><p className={styles.eyebrow}>THE VENTURE / FOUNDER PERSPECTIVE</p><h1>Sufrone.</h1><p className={styles.description}>{SUFRONE_DESCRIPTION}</p><div className={styles.actions}><a href="https://sufrone.com" target="_blank" rel="noopener noreferrer" className={styles.primaryButton}>Visit Sufrone <ArrowUpRight size={17} aria-hidden="true"/></a><Link href="/contact" className={styles.outlineButton}>Discuss a partnership <ArrowRight size={17} aria-hidden="true"/></Link></div></header>
+    <section className={styles.section}><SectionHeading index="01 / CURRENT WORK & DIRECTION" title="Built on practical foundations." description="A clear distinction between existing work, developing capabilities and longer-term ambitions."/><div className={styles.ventureItems}>{work.map(item=><article key={item.title} className={styles.ventureItem}><div><h3>{item.title}</h3><p className={styles.statusText}>{item.status}</p></div><div><p>{item.detail}</p>{item.href && <Link href={item.href} className={styles.textLink}>Explore the case study <ArrowUpRight size={16} aria-hidden="true"/></Link>}</div></article>)}</div></section>
+    <section className={styles.section}><SectionHeading index="02 / ENGINEERING APPROACH" title="Where the practice is heading."/><FocusGrid/></section>
+    <ContactBand/>
+  </article>;
+}

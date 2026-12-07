@@ -1,233 +1,48 @@
-import { fetchCompletedProjects } from "@/lib/portfolio-db";
-import About from "@/components/About";
-import { supabase } from "@/integrations/supabase/client";
-import { GitHubService } from "@/services/github";
-import { Metadata } from "next";
-import {
-  PROFESSIONAL_SCOPE,
-  PROFESSIONAL_TITLE,
-} from "@/data/professional-profile";
-
-// ISR: Revalidate every hour
-export const revalidate = 60;
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { PROFESSIONAL_SCOPE, PROFESSIONAL_TITLE, PROFESSIONAL_SUMMARY } from "@/data/professional-profile";
+import { projects } from "@/data/professional-projects";
+import { educationProject } from "@/data/sufrone-education";
+import { ContactBand, FocusGrid, SectionHeading, VentureBand, WorkCard } from "@/components/founder/FounderSections";
+import styles from "@/components/founder/founder.module.css";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: `Abdulrahman Ambooka Msah | ${PROFESSIONAL_TITLE}`,
-  },
-  description: `Portfolio of Abdulrahman Ambooka Msah. ${PROFESSIONAL_SCOPE}`,
+  title: { absolute: `Abdulrahman Ambooka Msah | ${PROFESSIONAL_TITLE}` },
+  description: PROFESSIONAL_SCOPE,
 };
 
-const GITHUB_USERNAME = "ambooka";
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
+const selected = ["company-it-infrastructure-rollout","mmust-lab-network-support","sufrone-education","hebatullah-erpnext-implementation"]
+  .flatMap(slug => [educationProject,...projects].filter(project => project.slug === slug));
 
-export default async function DashboardPage() {
-  // Fetch initial data for About component
-  const [
-    personalInfoResult,
-    skillsResult,
-    testimonialsResult,
-    projectsCountResult,
-    caseStudiesCountResult,
-    buildAreasResult,
-    proofStatsResult,
-    reviewedProjects,
-  ] =
-    await Promise.all([
-      supabase.from("personal_info").select("*").single(),
-      supabase.from("skills").select("*").order("display_order"),
-      supabase.from("testimonials").select("*").order("display_order"),
-      supabase
-        .from("projects")
-        .select("id", { count: "exact", head: true })
-        .eq("status", "completed"),
-      supabase
-        .from("case_studies")
-        .select("id", { count: "exact", head: true }),
-      supabase
-        .from("portfolio_content")
-        .select("id, section, title, subtitle, content, metadata, display_order")
-        .eq("section", "build_area")
-        .eq("is_active", true)
-        .order("display_order"),
-      supabase
-        .from("kpi_stats")
-        .select("label, value, display_order")
-        .eq("section", "hero")
-        .order("display_order"),
-      fetchCompletedProjects(),
-    ]);
-
-  const personalInfo = personalInfoResult.data;
-  const testimonials = testimonialsResult.data || [];
-
-  // Map technologies from skills
-  const technologies = (skillsResult.data || []).map((skill) => ({
-    id: skill.id,
-    name: skill.name,
-    logo_url:
-      skill.icon_url ||
-      `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${skill.name.toLowerCase()}/${skill.name.toLowerCase()}-original.svg`,
-    category: skill.category,
-    display_order: skill.display_order || 0,
-  }));
-
-  // Fetch GitHub stats
-  let githubStats = null;
-  try {
-    const githubService = new GitHubService(GITHUB_TOKEN);
-    const repos = await githubService.getRepositories(GITHUB_USERNAME, {
-      maxRepos: 100,
-      sortBy: "updated",
-      includePrivate: false,
-    });
-
-    const totalStars = repos.reduce(
-      (sum, repo) => sum + (repo.stargazers_count || 0),
-      0,
-    );
-    const publicRepos = repos.filter((r) => !r.private).length;
-
-    const langCounts: Record<string, number> = {};
-    repos.forEach((repo) => {
-      const lang = repo.language || "Other";
-      langCounts[lang] = (langCounts[lang] || 0) + 1;
-    });
-
-    const LANGUAGE_CONFIG: Record<string, { color: string; logo?: string }> = {
-      TypeScript: {
-        color: "#3178c6",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-      },
-      JavaScript: {
-        color: "#f7df1e",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-      Python: {
-        color: "#3776ab",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      Go: {
-        color: "#00add8",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg",
-      },
-      Java: {
-        color: "#ed8b00",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-      },
-      "C++": {
-        color: "#00599c",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-      },
-      "C#": {
-        color: "#239120",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
-      },
-      Shell: {
-        color: "#89e051",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg",
-      },
-      Dockerfile: {
-        color: "#2496ed",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-      },
-      HCL: {
-        color: "#7b42bc",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg",
-      },
-      HTML: {
-        color: "#e34c26",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-      },
-      CSS: {
-        color: "#663399",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-      },
-      Vue: {
-        color: "#42b883",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-      },
-      Rust: { color: "#dea584" },
-      Ruby: {
-        color: "#cc342d",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg",
-      },
-      PHP: {
-        color: "#777bb4",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
-      },
-      Kotlin: {
-        color: "#7f52ff",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg",
-      },
-      Swift: {
-        color: "#f05138",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg",
-      },
-      Dart: {
-        color: "#00b4ab",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg",
-      },
-      Other: { color: "#6b7280" },
-    };
-
-    const topLanguages = Object.entries(langCounts)
-      .filter(([name]) => name !== "Other")
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
-      .map(([name, count]) => ({
-        name,
-        count,
-        color: LANGUAGE_CONFIG[name]?.color || "#6b7280",
-        logo: LANGUAGE_CONFIG[name]?.logo,
-      }));
-
-    let followers = 0;
-    try {
-      const userRes = await fetch(
-        `https://api.github.com/users/${GITHUB_USERNAME}`,
-        {
-          headers: GITHUB_TOKEN
-            ? { Authorization: `token ${GITHUB_TOKEN}` }
-            : {},
-        },
-      );
-      if (userRes.ok) {
-        const userData = await userRes.json();
-        followers = userData.followers || 0;
-      }
-    } catch (e) {
-      console.error("Failed to fetch user profile:", e);
-    }
-
-    githubStats = {
-      totalRepos: repos.length,
-      totalStars,
-      followers,
-      publicRepos,
-      topLanguages,
-    };
-  } catch (error) {
-    console.error("Failed to fetch GitHub stats server-side:", error);
-  }
-
-  // Type assertion needed because Supabase returns Json type for JSONB fields
-  // The About component expects strongly typed PersonalInfo
-  const initialData = {
-    personalInfo: personalInfo as Parameters<
-      typeof About
-    >[0]["initialData"] extends { personalInfo?: infer P }
-      ? P
-      : never,
-    testimonials: testimonials ?? [],
-    technologies,
-    githubStats: githubStats ?? undefined,
-    projectCount: reviewedProjects.length || projectsCountResult.count || 0,
-    caseStudyCount: (caseStudiesCountResult.count || 0) + 1,
-    featuredProjects: reviewedProjects.filter(project => project.featured),
-    buildAreas: buildAreasResult.data || [],
-    proofStats: proofStatsResult.data || [],
-  };
-
-  return <About isActive={true} initialData={initialData} />;
+export default function FounderHome() {
+  return <article className={styles.page} data-page="about">
+    <section className={styles.hero} aria-labelledby="founder-heading">
+      <div className={styles.heroCopy}>
+        <p className={`${styles.eyebrow} ${styles.identity}`}>Founder / Systems &amp; security</p>
+        <h1 id="founder-heading" className={styles.heroTitle}>Building systems.<span>Securing the future.</span></h1>
+        <div><p className={styles.name}>Abdulrahman Ambooka Msah</p><p className={styles.role}>Founder &amp; Chief Systems Architect, Sufrone</p></div>
+        <p className={styles.heroSummary}>{PROFESSIONAL_SUMMARY}</p>
+        <div className={styles.actions}><Link href="/sufrone" className={styles.primaryButton}>Explore Sufrone <ArrowUpRight size={18} aria-hidden="true"/></Link><Link href="/resume" className={styles.outlineButton}>Professional experience <ArrowRight size={17} aria-hidden="true"/></Link></div>
+      </div>
+      <figure className={styles.portrait}>
+        <div className={styles.portraitFrame}><Image src="/assets/images/profile-warm.png" alt="Portrait of Abdulrahman Ambooka Msah" fill sizes="(max-width: 650px) 92vw, (max-width: 1100px) 36vw, 420px" priority /></div>
+        <figcaption className={styles.portraitCaption}><span>Nairobi, Kenya</span><span>Computer Science · Enterprise IT</span></figcaption>
+      </figure>
+    </section>
+    <section className={styles.proofStrip} aria-label="Selected professional evidence">
+      {[["40+","Lab workstations configured"],["200+","Devices affected by a resolved DHCP conflict"],["BSc","Computer Science, Maseno University"]].map(([value,label])=><div className={styles.proofItem} key={label}><strong>{value}</strong><span>{label}</span></div>)}
+    </section>
+    <VentureBand/>
+    <section className={styles.section}><SectionHeading index="02 / DISCIPLINES" title="Engineering focus" description="A practical foundation in enterprise systems, with security and resilience at the center of my professional development." href="/direction" linkLabel="My direction"/><FocusGrid/></section>
+    <section className={styles.section}><SectionHeading index="03 / SELECTED WORK" title="Evidence, not just ambition." description="Selected operational and business-system work. Earlier software delivery remains part of the engineering foundation." href="/portfolio" linkLabel="View all work"/><div className={styles.workGrid}>{selected.map((project,i)=><WorkCard project={project} number={i+1} key={project.slug}/>)}</div></section>
+    <section className={styles.experienceGrid}>
+      <SectionHeading index="04 / PROFESSIONAL BACKGROUND" title="Experience across real systems." description="From workplace IT and networks to enterprise systems and independent technology work." href="/resume" linkLabel="Full experience"/>
+      <div className={styles.experienceRows}>
+        {[["Sufrone","Founder & Chief Systems Architect","Current"],["Bayinah Academy","IT Administrator","Current"],["Hebatullah Brothers Limited","IT Assistant","Previous"],["Maseno University","BSc Computer Science","Education"]].map(([org,role,status])=><article className={styles.experienceRow} key={org}><div><h3>{org}</h3><p>{role}</p></div><span>{status}</span></article>)}
+      </div>
+    </section>
+    <ContactBand/>
+  </article>;
 }
