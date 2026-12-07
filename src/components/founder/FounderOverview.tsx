@@ -38,7 +38,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
       <div className={styles.meta}><MapPin size={14}/> Nairobi, Kenya <span className={styles.metaDivider}/> <Globe2 size={14}/> Building with a global outlook</div>
      </div>
      <div className={styles.portraitWrap}>
-       <div className={styles.portrait}><Image src="/assets/images/profile-warm.png" alt="Abdulrahman Ambooka Msah" fill sizes="(max-width: 650px) 75vw, (max-width: 1000px) 30vw, 300px" priority/></div>
+       <div className={styles.portrait}><Image src="/assets/images/profile-photo.jpg" alt="Abdulrahman Ambooka Msah" fill sizes="(max-width: 650px) 75vw, (max-width: 1000px) 30vw, 300px" priority/></div>
        <div className={styles.portraitLabel}><span className={styles.signal}/> Founder, Sufrone</div>
      </div>
    </motion.section>
