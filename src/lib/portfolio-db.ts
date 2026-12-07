@@ -101,5 +101,9 @@ export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {
     results: asStringArray(study.results),
     futureImprovements: asStringArray(study.future_improvements),
   }));
-  return [educationCaseStudy, ...(records.length ? records : sourceStudies).filter(p => p.slug !== educationCaseStudy.slug)];
+  const existing = records.length ? records : sourceStudies;
+  const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", educationCaseStudy.slug];
+  const missing = sourceStudies.filter(study => priority.includes(study.slug) && !existing.some(record => record.slug === study.slug));
+  const rank = (slug: string) => priority.includes(slug) ? priority.indexOf(slug) : priority.length;
+  return [educationCaseStudy, ...existing.filter(p => p.slug !== educationCaseStudy.slug), ...missing].sort((a,b) => rank(a.slug)-rank(b.slug));
 };

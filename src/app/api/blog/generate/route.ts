@@ -147,7 +147,7 @@ const normalizeGeneratedPost = (value: unknown): GeneratedBlogPost => {
     excerpt: post.excerpt,
     content: post.content,
     category: post.category || 'Engineering',
-    tags: Array.isArray(post.tags) ? post.tags : ['Software Engineering', 'IT Infrastructure'],
+    tags: Array.isArray(post.tags) ? post.tags : ['Enterprise Infrastructure', 'Cybersecurity'],
     seo_title: post.seo_title || post.title,
     meta_description: post.meta_description || post.excerpt,
     sources: Array.isArray(post.sources)
@@ -180,7 +180,7 @@ const generatePostWithGemini = async (topic?: string) => {
         parts: [
           {
             text:
-              'You are a senior technical editor. Produce credible portfolio writing for a software engineer. Return valid JSON only.',
+              'You are a senior technical editor. Produce credible portfolio writing about enterprise infrastructure, cybersecurity and systems engineering. Distinguish learning notes from demonstrated experience. Return valid JSON only.',
           },
         ],
       },

@@ -221,41 +221,10 @@ const SKILL_LOGOS: Record<string, string[]> = {
 };
 
 const CORE_COMPETENCY_GROUPS = [
-  {
-    title: "Product Interfaces",
-    summary: "Frontend systems for polished, responsive web products.",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    title: "Backend APIs",
-    summary: "Service layers, integrations, and documented HTTP APIs.",
-    skills: ["Python", "FastAPI", "Node.js", "REST APIs"],
-  },
-  {
-    title: "Data Platforms",
-    summary: "Relational data modeling, managed backends, and caching.",
-    skills: ["PostgreSQL", "SQL", "Supabase", "Redis"],
-  },
-  {
-    title: "Deployment",
-    summary: "Containerized apps, Linux servers, reverse proxies, and CI.",
-    skills: ["Docker", "GitHub Actions", "Linux Ubuntu", "Nginx"],
-  },
-  {
-    title: "Business Systems",
-    summary: "Operational IT, ERP support, and production environments.",
-    skills: [
-      "ERPNext",
-      "Windows Server",
-      "Active Directory",
-      "TCP/IP Networking",
-    ],
-  },
-  {
-    title: "Applied AI / CV",
-    summary: "Computer vision workflows and practical ML model work.",
-    skills: ["PyTorch", "OpenCV", "YOLO", "scikit-learn"],
-  },
+  { title: "Enterprise Systems", summary: "Server administration, networking and workplace IT.", skills: ["Windows Server", "Active Directory", "TCP/IP Networking", "VoIP", "Linux Ubuntu"] },
+  { title: "Identity & Access", summary: "Enterprise identity and account administration.", skills: ["Active Directory", "Windows Server", "PowerShell"] },
+  { title: "Infrastructure & Deployment", summary: "Linux hosting, containers and service deployment.", skills: ["Docker", "GitHub Actions", "Linux Ubuntu", "Nginx", "Hetzner VPS"] },
+  { title: "Business Systems & Integration", summary: "Supporting experience in ERP, APIs and databases.", skills: ["ERPNext", "Python", "REST APIs", "PostgreSQL", "SQL"] },
 ];
 
 const normalizeSkillKey = (skillName: string) =>
@@ -476,7 +445,7 @@ export default function Resume({ isActive = false, initialData }: ResumeProps) {
           <p className="text-sm leading-7 text-[hsl(var(--muted-foreground))]">
             {PROFESSIONAL_SUMMARY}
           </p>
-          <p className="mt-4 text-sm text-[hsl(var(--muted-foreground))]">Current professional experience and selected work are listed below. A dedicated infrastructure and security CV is being prepared.</p>
+          <p className="mt-4 text-sm text-[hsl(var(--muted-foreground))]">Current professional experience and selected work are listed below. Use the résumé viewer to print this profile; a dedicated infrastructure and security CV is being prepared.</p>
           <p className="mt-4 text-xs font-bold text-[hsl(var(--foreground))]">
             {[
               resumeData.personal_info.email,

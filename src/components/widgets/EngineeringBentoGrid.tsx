@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import {
   Box,
-  Braces,
   CheckCircle2,
   Database,
   FileCode2,
@@ -11,47 +10,46 @@ import {
   ServerCog,
   ShieldCheck,
   Workflow,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 
 const DELIVERY_PRINCIPLES = [
-  { title: "Ship working software", icon: CheckCircle2 },
+  { title: "Operate dependable systems", icon: CheckCircle2 },
   { title: "Design for reliability", icon: ShieldCheck },
   { title: "Document decisions", icon: Workflow },
 ];
 
 const CORE_STACK = [
-  { name: "TypeScript", icon: Braces },
+  { name: "Linux", icon: ServerCog },
   { name: "Python", icon: FileCode2 },
-  { name: "Node.js", icon: ServerCog },
+  { name: "Windows Server", icon: ServerCog },
   { name: "PostgreSQL", icon: Database },
   { name: "Docker", icon: Box },
-  { name: "Supabase", icon: Zap },
+  { name: "Active Directory", icon: ShieldCheck },
   { name: "GitHub Actions", icon: GitBranch },
 ];
 
 const VERIFIED_PROOF = [
-  { value: "KES 1M+", label: "payments monthly" },
-  { value: "300+", label: "field workers supported" },
   { value: "40+", label: "workstations deployed" },
+  { value: "300+", label: "field workers supported" },
+  { value: "200+", label: "devices in DHCP incident" },
 ];
 
 const STACK_ICONS: Record<string, LucideIcon> = {
-  TypeScript: Braces,
+  "Linux (Ubuntu)": ServerCog,
   Python: FileCode2,
-  "Node.js": ServerCog,
+  "Windows Server": ServerCog,
   PostgreSQL: Database,
   Docker: Box,
-  Supabase: Zap,
+  "Active Directory": ShieldCheck,
+  "TCP/IP Networking": Workflow,
   "GitHub Actions": GitBranch,
 };
 
 const PREFERRED_STACK = Object.keys(STACK_ICONS);
 const PREFERRED_PROOF = [
-  "Payment Volume",
-  "Field Workers Supported",
   "Workstations Configured",
+  "Field Workers Supported",
 ];
 
 interface EngineeringBentoGridProps {
@@ -67,7 +65,7 @@ export default function EngineeringBentoGrid({
     const skill = skills?.find((item) => item.name === name);
     return skill ? [{ name: skill.name, icon: STACK_ICONS[name] }] : [];
   });
-  const stack = databaseStack.length ? databaseStack : CORE_STACK;
+  const stack = databaseStack.length >= 4 ? databaseStack : CORE_STACK;
 
   const databaseProof = PREFERRED_PROOF.flatMap((label) => {
     const stat = proofStats?.find((item) => item.label === label);
@@ -75,7 +73,7 @@ export default function EngineeringBentoGrid({
       ? [{ value: stat.value, label: stat.label.toLowerCase() }]
       : [];
   });
-  const proof = databaseProof.length ? databaseProof : VERIFIED_PROOF;
+  const proof = databaseProof.length >= 3 ? databaseProof : VERIFIED_PROOF;
 
   return (
     <section className="w-full">
@@ -88,7 +86,7 @@ export default function EngineeringBentoGrid({
             </h2>
           </div>
           <p className="mt-1.5 text-sm text-[hsl(var(--muted-foreground))]">
-            How I deliver, the tools I use, and evidence from real systems.
+            Operational principles, infrastructure tools and evidence from real systems.
           </p>
         </div>
       </header>

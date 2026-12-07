@@ -127,7 +127,7 @@ export default function Footer({ profile }: { profile?: FooterProfile | null }) 
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent))] shadow-[0_0_0_0.2rem_hsl(var(--accent)/0.15)]" />
                 <span className="text-sm font-medium text-[hsl(var(--foreground)/0.8)]">
-                  {PROFESSIONAL_TITLE || "Software Engineer"}
+                  {PROFESSIONAL_TITLE}
                 </span>
               </div>
               <Link

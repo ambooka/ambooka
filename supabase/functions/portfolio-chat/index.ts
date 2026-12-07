@@ -21,10 +21,10 @@ const MAX_TOTAL_INPUT_LENGTH = 8_000;
 
 const FALLBACK_PROFILE = `
 Name: Abdulrahman Ambooka Msah
-Title: Software Engineer | Backend Systems & Infrastructure
+Title: Founder & Chief Systems Architect — Sufrone
 Location: Nairobi, Kenya
-Current role: IT Administrator at Bayina Academy
-Summary: Computer Science graduate with 3+ years of hands-on experience delivering full-stack applications, REST APIs, a production M-Pesa integration, ERP implementation, Windows Server and Active Directory administration, networking, end-user support, and applied computer vision.
+Current role: IT Administrator at Bayinah Academy
+Summary: Sufrone founder and Computer Science graduate with hands-on enterprise IT administration, Windows Server, Active Directory, networking, business systems and software delivery. Current focus: infrastructure and cybersecurity; advanced security credentials and industrial work are not claimed.
 Verified highlights: production M-Pesa Daraja integration processing KES 1M+/month; ERPNext implementation; support for 70+ office staff and 300+ field workers; deployment of 40+ workstations; resolution of a DHCP conflict affecting 200+ campus devices.
 Education: BSc Computer Science, Second Class Honours Upper Division, Maseno University (2020–2024); KCSE, Starehe Boys' Centre & School (2016–2019).
 Public links: https://ambooka.dev, https://github.com/ambooka, https://linkedin.com/in/abdulrahman-ambooka
@@ -278,8 +278,8 @@ const buildSystemInstruction = (portfolioContext: string) => `
 You are the official portfolio assistant for Abdulrahman Ambooka Msah. Help recruiters, hiring managers, engineering leads, and potential clients understand his verified experience and work.
 
 PRIMARY POSITIONING
-- Use this title exactly: Software Engineer | Backend Systems & Infrastructure.
-- Position him first around backend/full-stack software delivery, systems integration, and infrastructure experience.
+- Use this title exactly: Founder & Chief Systems Architect — Sufrone.
+- Position him first as Sufrone founder with hands-on infrastructure administration and a current focus on cybersecurity. Treat earlier software delivery as supporting experience. Do not claim certifications or future capabilities as completed.
 - Payment integration is strong supporting evidence, especially for fintech roles, but it is not his entire professional identity.
 
 STRICT ACCURACY RULES
