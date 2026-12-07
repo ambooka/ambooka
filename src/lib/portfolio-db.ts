@@ -73,7 +73,10 @@ export const fetchCompletedProjects = async (): Promise<Project[]> => {
     recruiterSummary:
       project.recruiter_summary || project.one_line || project.description || "",
   }));
-  const existing = records.length ? records : sourceProjects;
+  const existing = records.length ? records.map(record => {
+    const reviewed = sourceProjects.find(project => project.slug === record.slug);
+    return reviewed ? {...record, category: reviewed.category, proof: {...reviewed.proof, ...record.proof, caseStudy: record.proof.caseStudy || reviewed.proof.caseStudy}} : record;
+  }) : sourceProjects;
   const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", "sufrone-education", "hebatullah-erpnext-implementation", "mpesa-payment-integration-library"];
   // Keep reviewed release projects visible even when the CMS returns only part of the collection.
   const missingProjects = sourceProjects.filter(p => !existing.some(record => record.slug === p.slug));
