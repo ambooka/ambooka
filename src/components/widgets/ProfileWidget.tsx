@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import {
   GraduationCap,
   MapPin,
@@ -169,7 +169,7 @@ export default function ProfileWidget({
           <div className="flex min-w-0 items-start gap-4 mb-4">
             <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden shrink-0 border border-[hsl(var(--border))] shadow-md bg-[hsl(var(--card))]">
               <Image
-                src={profile.avatar_url || "/assets/images/my-avatar.jpg"}
+                src={profile.avatar_url || "/assets/images/my-avatar.jpg"} fallbackSrc="/assets/images/my-avatar.jpg"
                 alt={profile.full_name || "Avatar"}
                 width={64}
                 height={64}

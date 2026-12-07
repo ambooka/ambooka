@@ -1,7 +1,7 @@
 "use client";
 
 import { type CSSProperties, useEffect, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { ArrowUpRight, Code2, Github, Globe, Star, Users } from "lucide-react";
 import { GitHubService } from "@/services/github";
 import FeaturedProjectsCarousel from "@/components/widgets/FeaturedProjectsCarousel";

@@ -15,7 +15,7 @@ import {
   PROFESSIONAL_SUMMARY,
   PROFESSIONAL_TITLE,
 } from "@/data/professional-profile";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { cn } from "@/lib/utils";
 import AnimatedPage from "@/components/AnimatedPage";
 import { getCardPattern } from "@/lib/design-patterns";

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {

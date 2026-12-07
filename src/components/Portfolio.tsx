@@ -7,7 +7,7 @@ import SufroneShowcase from "@/components/SufroneShowcase";
 import { categoryLabels, statusLegend } from "@/data/professional-projects";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { motion } from "framer-motion";
 import { GitHubService, GitHubRepo } from "../services/github";
 import * as DialogPrimitive from "@radix-ui/react-dialog";

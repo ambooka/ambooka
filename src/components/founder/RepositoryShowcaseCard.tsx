@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { motion } from "framer-motion";
 import { Github, ArrowUpRight } from "lucide-react";
 import { type RepositoryShowcase, showcaseArt } from "@/data/repository-showcase";
@@ -13,8 +13,8 @@ export default function RepositoryShowcaseCard({item,index}:{item:RepositoryShow
  return <motion.article variants={staggerChildScale} className={cn("group relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[hsl(var(--border))] shadow-sm transition-shadow hover:shadow-lg",pattern.bgClass)}>
   <div className={cn(pattern.blobClass,"pointer-events-none -z-10")}/>
   <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-[hsl(var(--border))] bg-[hsl(var(--muted)/0.45)]">
-   <Image src={item.image || showcaseArt[item.art]} alt={item.image ? "MiniDB SQL console screenshot from the public repository" : ""} fill unoptimized={!!item.image} sizes="(max-width: 640px) 95vw, (max-width: 1280px) 48vw, 33vw" className={cn("transition-transform duration-300 group-hover:scale-[1.03]",item.image?"object-cover object-top":"object-contain p-4")}/>
-   <span className="absolute bottom-2 right-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card)/0.94)] px-2 py-1 text-[10px] font-semibold">{item.image?"Project screenshot":"Concept illustration"}</span>
+   <Image src={item.image || showcaseArt[item.art]} fallbackSrc={showcaseArt[item.art]} fallbackAlt="Concept illustration" alt={item.image ? "MiniDB SQL console screenshot from the public repository" : ""} fill unoptimized={!!item.image} sizes="(max-width: 640px) 95vw, (max-width: 1280px) 48vw, 33vw" className={cn("transition-transform duration-300 group-hover:scale-[1.03]",item.image?"object-cover object-top":"object-contain p-4")}/>
+   <span className="absolute bottom-2 right-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--card)/0.94)] px-2 py-1 text-[10px] font-semibold">{item.image?"Project preview":"Concept illustration"}</span>
   </div>
   <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
    <div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full bg-[hsl(var(--accent)/0.1)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">{disciplineLabels[item.discipline]}</span><span className="text-[10px] font-semibold text-[hsl(var(--muted-foreground))]">{item.label}</span></div>

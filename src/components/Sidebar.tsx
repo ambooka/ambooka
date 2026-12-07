@@ -17,7 +17,7 @@ import {
   X,
   Youtube,
 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ui/ResilientImage";
 import { AnimatePresence, motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -352,7 +352,7 @@ export default function Sidebar({
             )}
           >
             <Image
-              src={profile.avatar_url || "/assets/images/my-avatar.jpg"}
+              src={profile.avatar_url || "/assets/images/my-avatar.jpg"} fallbackSrc="/assets/images/my-avatar.jpg"
               alt={profile.full_name}
               width={160}
               height={160}
