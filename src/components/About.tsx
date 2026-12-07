@@ -325,7 +325,7 @@ export default function About({
               {[
                 { label: "Workstations", value: "40+" },
                 { label: "Case Studies", value: caseStudyCount, counter: true },
-                { label: "Devices supported", value: "200+" },
+                { label: "Devices affected", value: "200+" },
               ].map((stat, i) => (
                 <div
                   key={i}

@@ -15,7 +15,7 @@ const pillars = [
 ];
 export default function FounderVentureWidget() {
  const pattern = getCardPattern(1);
- return <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={defaultViewport} transition={scrollRevealTransition} aria-labelledby="founder-venture" className={cn("relative isolate overflow-hidden rounded-2xl border border-[hsl(var(--border))] p-5 shadow-md sm:p-6 lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:items-center", pattern.bgClass)}>
+ return <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={defaultViewport} transition={scrollRevealTransition} aria-labelledby="founder-venture" className={cn("group relative isolate overflow-hidden rounded-2xl border border-[hsl(var(--border))] p-5 shadow-md sm:p-6 lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:items-center", pattern.bgClass)}>
    <div className={cn(pattern.blobClass,"pointer-events-none -z-10")} />
    <div className="relative min-w-0">
      <div className="mb-3 flex flex-wrap items-center gap-2"><span className="rounded-lg border border-[hsl(var(--accent)/0.25)] bg-[hsl(var(--accent)/0.1)] px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-[hsl(var(--foreground))]">Founder / The venture</span><span className="text-xs font-semibold text-[hsl(var(--muted-foreground))]">Independent technology practice</span></div>
