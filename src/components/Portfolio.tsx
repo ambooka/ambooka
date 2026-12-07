@@ -144,7 +144,9 @@ export default function Portfolio({
   const [discipline, setDiscipline] = useState("all");
   const [showcaseSearch, setShowcaseSearch] = useState("");
   useEffect(() => {
-    const selected = new URLSearchParams(window.location.search).get("discipline");
+    const params = new URLSearchParams(window.location.search);
+    const selected = params.get("discipline");
+    if (params.get("project") === "minidb") setShowcaseSearch("MiniDB");
     if (["all", "infrastructure", "software", "enterprise", "research", "security"].includes(selected || "")) setDiscipline(selected!);
   }, []);
   const [loading, setLoading] = useState(!initialProjects);
@@ -508,10 +510,10 @@ export default function Portfolio({
                         <div className="relative h-56 overflow-hidden bg-[hsl(var(--muted))]">
                           <Image
                             src={repo.image}
-                            alt={repo.title}
+                            alt={repo.image.startsWith("/") ? "" : repo.title}
                             width={400}
                             height={224}
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className={cn("w-full h-full transition-transform duration-500 group-hover:scale-105",repo.image.startsWith("/")?"object-contain p-10":"object-cover")}
                             unoptimized
                           />
                           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 backdrop-blur-sm">

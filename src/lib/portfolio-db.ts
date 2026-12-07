@@ -105,7 +105,8 @@ export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {
     results: asStringArray(study.results),
     futureImprovements: asStringArray(study.future_improvements),
   }));
-  const existing = records.length ? records : sourceStudies;
+  // Curated project-specific narratives supersede the old generic templates for reviewed slugs.
+  const existing = records.length ? records.map(record => sourceStudies.find(study=>study.slug===record.slug) || record) : sourceStudies;
   const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", educationCaseStudy.slug];
   const missing = sourceStudies.filter(study => !existing.some(record => record.slug === study.slug));
   const rank = (slug: string) => priority.includes(slug) ? priority.indexOf(slug) : priority.length;

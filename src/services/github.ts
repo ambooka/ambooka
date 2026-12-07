@@ -35,7 +35,7 @@ export class GitHubService {
         const result: GitHubRepo[] = [];
         const seen = new Set<number>();
         for(let page=1; result.length<max; page++){
-            const perPage = Math.min(100, max === Infinity ? 100 : Math.max(1,max-result.length));
+            const perPage = Math.min(100, max === Infinity ? 100 : Math.max(1,max));
             const path = opts.includePrivate ? '/user/repos' : `/users/${encodeURIComponent(username)}/repos`;
             const visibility = opts.includePrivate ? 'visibility=all' : 'type=public';
             const url = `${this.base}${path}?per_page=${perPage}&page=${page}&sort=${encodeURIComponent(sort)}&${visibility}`;

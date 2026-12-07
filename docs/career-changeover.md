@@ -33,3 +33,6 @@ Keep the approved founder overview layout. Integrate software into the founder s
 
 ## Final showcase pass
 Reviewed metadata for 27 public personal repositories, READMEs and source paths for substantive projects. Added source-backed showcase cards for MiniDB, Ziada, Storyline, Shopping/MPOS, Skytracks, Intellicam (simulation), Code Reel, Insight, Teleboard, Bridge of Hope and Art & Hearts. Forks, empty repositories and unclear work remain in the repository archive, not claimed as original products. Existing completed projects and case-study routes remain. Showcases distinguish prototype/development from production, use actual MiniDB screenshot and clearly labeled decorative assets elsewhere. Repository pagination no longer defaults to a 100-repo cap. No live DB or production changes.
+
+### Case-study finalization
+Replaced generic templates for seven reviewed projects with distinct problem, architecture, implementation, evidence limitations, results and next steps. Sufrone Education retains its existing specific write-up. Source narratives override stale generic CMS entries only for known reviewed slugs. New builds are presented as showcases without invented case studies. Future canonical-domain switching and database/assistant deployment remain release tasks, not applied to production.
