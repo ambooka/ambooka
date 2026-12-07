@@ -24,7 +24,7 @@ const toCategory = (category: string | null): ProjectCategory => {
   if (value.includes("backend") || value.includes("payment")) return "backend";
   if (value.includes("erp") || value.includes("enterprise")) return "enterprise";
   if (value.includes("vision") || value === "ml") return "ml";
-  if (value.includes("full") || value.includes("web") || value.includes("cms")) {
+  if (value === "frontend" || value.includes("full") || value.includes("web") || value.includes("cms")) {
     return "frontend";
   }
   return "devops";
@@ -75,8 +75,9 @@ export const fetchCompletedProjects = async (): Promise<Project[]> => {
   }));
   const existing = records.length ? records : sourceProjects;
   const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", "sufrone-education", "hebatullah-erpnext-implementation", "mpesa-payment-integration-library"];
-  const infrastructure = sourceProjects.filter(p => priority.slice(0, 2).includes(p.slug) && !existing.some(record => record.slug === p.slug));
-  return [educationProject, ...existing.filter(p => p.slug !== educationProject.slug), ...infrastructure].map(p => ({...p, featured: priority.includes(p.slug), displayOrder: priority.includes(p.slug) ? priority.indexOf(p.slug) : 10 + p.displayOrder})).sort((a,b) => a.displayOrder-b.displayOrder);
+  // Keep reviewed release projects visible even when the CMS returns only part of the collection.
+  const missingProjects = sourceProjects.filter(p => !existing.some(record => record.slug === p.slug));
+  return [educationProject, ...existing.filter(p => p.slug !== educationProject.slug), ...missingProjects].map(p => ({...p, featured: priority.includes(p.slug), displayOrder: priority.includes(p.slug) ? priority.indexOf(p.slug) : 10 + p.displayOrder})).sort((a,b) => a.displayOrder-b.displayOrder);
 };
 
 export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {
@@ -103,7 +104,7 @@ export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {
   }));
   const existing = records.length ? records : sourceStudies;
   const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", educationCaseStudy.slug];
-  const missing = sourceStudies.filter(study => priority.includes(study.slug) && !existing.some(record => record.slug === study.slug));
+  const missing = sourceStudies.filter(study => !existing.some(record => record.slug === study.slug));
   const rank = (slug: string) => priority.includes(slug) ? priority.indexOf(slug) : priority.length;
   return [educationCaseStudy, ...existing.filter(p => p.slug !== educationCaseStudy.slug), ...missing].sort((a,b) => rank(a.slug)-rank(b.slug));
 };

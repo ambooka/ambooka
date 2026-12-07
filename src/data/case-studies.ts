@@ -2,7 +2,7 @@ import type { CaseStudy } from "@/types/portfolio";
 import { projects } from "@/data/professional-projects";
 
 export const caseStudies: CaseStudy[] = projects
-  .filter((project) => (project.featured || ["company-it-infrastructure-rollout", "mmust-lab-network-support"].includes(project.slug)) && project.status === "completed")
+  .filter((project) => project.status === "completed")
   .map((project) => ({
     slug: project.slug,
     projectSlug: project.slug,

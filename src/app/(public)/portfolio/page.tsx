@@ -8,13 +8,13 @@ import { fetchCompletedProjects } from "@/lib/portfolio-db";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Ventures & Engineering Work",
   description:
-    "Enterprise infrastructure, systems integration and selected earlier engineering work by Abdulrahman Ambooka Msah.",
+    "Enterprise infrastructure, software engineering, systems integration and applied research by Abdulrahman Ambooka Msah.",
   openGraph: {
     title: "Portfolio | Abdulrahman Ambooka Msah",
     description:
-      "Evidence of infrastructure operations, business systems and previous technical delivery.",
+      "Explore infrastructure deployments, software projects, business systems and applied research.",
     images: ["/og-image.png"],
   },
 };

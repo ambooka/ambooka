@@ -88,7 +88,7 @@ ${
 ${blogSection}
 
 ## Professional Focus
-- **Focus**: Enterprise infrastructure, cybersecurity, hybrid cloud and operational resilience. Software and ERP are supporting experience.
+- **Focus**: Enterprise infrastructure, cybersecurity, hybrid cloud and operational resilience. Software engineering and ERP integration are foundational capabilities used in building dependable systems.
 - **Production Base**: TypeScript, Python, Node.js, PostgreSQL, Redis, Docker, Linux, Nginx, and GitHub Actions.
 - **Evidence Policy**: Portfolio claims are limited to completed, résumé-backed work and public project evidence.
 

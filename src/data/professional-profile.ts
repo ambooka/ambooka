@@ -1,8 +1,8 @@
 export const PROFESSIONAL_TITLE = "Founder & Chief Systems Architect — Sufrone";
 export const CURRENT_ROLE = "IT Administrator";
-export const PROFESSIONAL_SUMMARY = "I founded Sufrone to build dependable enterprise technology. My background is in Computer Science and hands-on IT administration, including networks, Linux and Windows servers, identity, business systems and operational support. My professional focus is enterprise infrastructure and cybersecurity, with a long-term interest in resilient critical systems.";
-export const PROFESSIONAL_SCOPE = "Enterprise infrastructure, cybersecurity, hybrid cloud and dependable business systems.";
-export const SUFRONE_DESCRIPTION = "Sufrone is my independent technology practice, focused on reliable enterprise infrastructure, secure systems and practical business technology. I am building its capabilities through hands-on engineering, starting with existing hosting, mail and business-system work.";
+export const PROFESSIONAL_SUMMARY = "I founded Sufrone to build dependable enterprise technology. My background spans software engineering, enterprise IT operations and systems integration, from full-stack applications and payment APIs to networks, servers and identity management. Today, I bring that breadth to enterprise infrastructure, cybersecurity and operational resilience, with a long-term interest in critical systems.";
+export const PROFESSIONAL_SCOPE = "Enterprise infrastructure, cybersecurity and systems engineering, grounded in software development and business technology.";
+export const SUFRONE_DESCRIPTION = "Sufrone is my independent technology practice, focused on reliable enterprise infrastructure, secure systems and practical business technology. It brings software development and systems integration together with existing hosting, mail and business-system work.";
 // Historical tailored CV, not current positioning.
 export const CV_URL = "/documents/Abdulrahman_Ambooka_ERPNext_Developer_CV.pdf";
 export const TARGET_ROLES = ["Network / Systems Engineer", "Infrastructure Engineer", "Infrastructure Security Engineer", "Cloud Infrastructure Engineer", "IT Systems Administrator"] as const;

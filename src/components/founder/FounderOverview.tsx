@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, ArrowRight, Building2, Compass, Globe2, Mail, Network, ShieldCheck, Server, GraduationCap, BookOpen, MapPin, Handshake, Layers3 } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Building2, Compass, Globe2, Mail, Network, ShieldCheck, Server, GraduationCap, BookOpen, MapPin, Handshake, Layers3, Code2 } from "lucide-react";
 import { fadeUp, staggerContainer, staggerChild, scrollRevealTransition, defaultViewport } from "@/lib/motion";
 import AnimatedPage from "@/components/AnimatedPage";
 import styles from "./overview.module.css";
@@ -11,7 +11,7 @@ export type FounderPost = { title: string; slug: string; published_at: string | 
 const initiatives = [
  { name: "Infrastructure & hosting", status: "Existing work", description: "The operational foundation: Linux hosting, networks and dependable service delivery.", image: "/icons/3d/cloud-server.png", icon: Server, href: "/sufrone#infrastructure" },
  { name: "Mail infrastructure", status: "Self-hosted systems", description: "Independent business email infrastructure, delivery and service administration.", image: "/icons/3d/data-flow.png", icon: Mail, href: "/sufrone#mail" },
- { name: "Sufrone Education", status: "Hosted demonstration", description: "Connected school operations and role-aware business workflows.", image: "/images/education/school-erp.png", icon: GraduationCap, href: "/case-studies/sufrone-education" },
+ { name: "Sufrone Education", status: "Hosted demonstration", description: "Custom applications, APIs and role-aware workflows for connected school operations.", image: "/images/education/school-erp.png", icon: GraduationCap, href: "/case-studies/sufrone-education" },
 ];
 const principles = [
  { title:"Reliability over complexity", Icon:Layers3, text:"Choose systems that can be operated, maintained and recovered." },
@@ -31,7 +31,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
       <div className={styles.kicker}><span className={styles.signal}/> FOUNDER &amp; CHIEF SYSTEMS ARCHITECT</div>
       <h1 id="founder-name">Abdulrahman<br/>Ambooka Msah<span>.</span></h1>
       <p className={styles.heroLead}>I build systems with a purpose.</p>
-      <p className={styles.body}>I founded <Link href="/sufrone">Sufrone</Link> to build technology that organizations can depend on. My focus is the intersection of enterprise infrastructure, cybersecurity and real operational needs.</p>
+      <p className={styles.body}>I founded <Link href="/sufrone">Sufrone</Link> to build technology that organizations can depend on. With a background in software engineering and enterprise IT, my focus is secure infrastructure, resilient systems and practical business technology.</p>
       <div className={styles.actions}><Link className={styles.primary} href="/sufrone">Explore my venture <ArrowUpRight size={17}/></Link><Link className={styles.secondary} href="/about">My story <ArrowRight size={16}/></Link></div>
       <div className={styles.meta}><MapPin size={14}/> Nairobi, Kenya <span className={styles.metaDivider}/> <Globe2 size={14}/> Building with a global outlook</div>
      </div>
@@ -53,7 +53,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
     <div className={styles.kicker}><Building2 size={15}/> THE VENTURE · EST. 2026</div>
     <h2 id="venture-title" className={styles.wordmark}>SUFRONE<span>.</span></h2>
     <p className={styles.ventureLead}>Enterprise technology, engineered to endure.</p>
-    <p className={styles.ventureBody}>An independent technology practice built around infrastructure, secure systems and enterprise solutions. Starting with real services and business systems, expanding deliberately into more resilient platforms.</p>
+    <p className={styles.ventureBody}>An independent technology practice bringing software, infrastructure and security together. Building on hosted services and business applications, with a focus on dependable platforms and real operational needs.</p>
     <div className={styles.actions}><Link className={styles.ventureButton} href="/sufrone">Inside Sufrone <ArrowRight size={17}/></Link><a className={styles.ventureLink} href="https://sufrone.com" target="_blank" rel="noopener noreferrer">Company website <ArrowUpRight size={16}/></a></div>
    </div>
    <div className={styles.ecosystem} aria-label="Sufrone engineering concept">
@@ -76,7 +76,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
   </motion.div>
 
   <motion.div {...reveal} className={styles.bottomGrid}>
-   <section className={styles.background}><div className={styles.cardTop}><span className={styles.iconBox}><Network size={21}/></span><span className={styles.kicker}>04 / EXPERIENCE</span></div><h2>Grounded in real systems.</h2><p className={styles.body}>My background spans enterprise IT operations, networks, identity and business systems. See the work behind the vision.</p><div className={styles.actions}><Link href="/portfolio" className={styles.inlineLink}>Selected case studies <ArrowUpRight size={16}/></Link><Link href="/about" className={styles.inlineLink}>Professional background <ArrowRight size={16}/></Link></div></section>
+   <section className={styles.background}><div className={styles.cardTop}><span className={styles.iconBox}><Network size={21}/></span><span className={styles.kicker}>04 / EXPERIENCE</span></div><h2>Grounded in real systems.</h2><p className={styles.body}>My work spans the full lifecycle: designing applications, integrating services, and operating the infrastructure they depend on.</p><div className={styles.engineeringLinks} aria-label="Selected software engineering projects">{[{title:"M-Pesa payment integration",type:"Backend & APIs",href:"/case-studies/mpesa-payment-integration-library"},{title:"Computer vision surveillance",type:"Applied research",href:"/case-studies/computer-vision-surveillance-system"},{title:"Portfolio platform",type:"Full-stack engineering",href:"/case-studies/ambooka-dev-portfolio-platform"}].map(item=><Link key={item.href} href={item.href}><Code2 size={15}/><span>{item.title}<small>{item.type}</small></span><ArrowUpRight size={15}/></Link>)}</div><div className={styles.actions}><Link href="/portfolio?discipline=software#engineering-work" className={styles.inlineLink}>Explore software projects <ArrowUpRight size={16}/></Link><Link href="/about" className={styles.inlineLink}>Professional background <ArrowRight size={16}/></Link></div></section>
    <section className={styles.collaboration}><div className={styles.cardTop}><span className={styles.iconBox}><Handshake size={22}/></span><span className={styles.kicker}>05 / CONNECT</span></div><h2>Let's build something meaningful.</h2><p className={styles.body}>Open to conversations about enterprise technology, secure infrastructure and thoughtful partnerships.</p><Link href="/contact" className={styles.primary}>Start a conversation <ArrowUpRight size={17}/></Link></section>
   </motion.div>
  </article></AnimatedPage>;
