@@ -300,12 +300,11 @@ export default function Portfolio({
             <div className="absolute bottom-0 left-0 w-10 h-1 rounded-full bg-gradient-to-r from-[hsl(var(--accent))] to-[hsl(var(--secondary))]" />
           </h1>
           <p className="mt-4 text-[0.94rem] leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[600px]">
-            Selected development and implementation work with clear business context,
+            Selected infrastructure and enterprise systems work with clear business context,
             implementation details, and verifiable outcomes.
           </p>
         </motion.header>
 
-        <SufroneShowcase />
 
         {visibleFeaturedProjects.length > 0 && (
           <section className="mb-14" aria-labelledby="featured-work-title">
@@ -317,7 +316,7 @@ export default function Portfolio({
                 id="featured-work-title"
                 className="text-2xl font-black tracking-tight text-[hsl(var(--foreground))]"
               >
-                Supporting projects
+                Enterprise infrastructure & systems
               </h3>
               <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[780px]">
                 Curated projects with real business context, implementation
@@ -569,6 +568,8 @@ export default function Portfolio({
           </section>
         )}
 
+        <SufroneShowcase />
+
         {projects.length > 0 && (
         <section aria-labelledby="repo-archive-title">
           <div className="flex flex-col gap-2 mb-6">
@@ -582,7 +583,7 @@ export default function Portfolio({
               Repository Archive
             </h3>
             <p className="text-sm leading-relaxed text-[hsl(var(--muted-foreground))] max-w-[760px]">
-              A live archive of public and private development work,
+              An archive of earlier public development work,
               experiments, and ongoing builds. Featured work above is the
               curated professional layer.
             </p>

@@ -1,26 +1,135 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import Portfolio from "@/components/Portfolio";
+import { GitHubService, GitHubRepo } from "@/services/github";
+import { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ItemList, WithContext } from "schema-dts";
 import { fetchCompletedProjects } from "@/lib/portfolio-db";
-import { ContactBand, SectionHeading, WorkCard } from "@/components/founder/FounderSections";
-import styles from "@/components/founder/founder.module.css";
 
 export const revalidate = 60;
-export const metadata: Metadata = { title: "Selected Work", description: "Enterprise infrastructure, network operations, business systems and selected earlier engineering work by Abdulrahman Ambooka Msah." };
 
-const infrastructureSlugs = new Set(["company-it-infrastructure-rollout","mmust-lab-network-support"]);
-const enterpriseSlugs = new Set(["sufrone-education","hebatullah-erpnext-implementation","mpesa-payment-integration-library"]);
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description:
+    "Enterprise infrastructure, systems integration and selected earlier engineering work by Abdulrahman Ambooka Msah.",
+  openGraph: {
+    title: "Portfolio | Abdulrahman Ambooka Msah",
+    description:
+      "Evidence of infrastructure operations, business systems and previous technical delivery.",
+    images: ["/og-image.png"],
+  },
+};
+
+const githubConfig = {
+  username: "ambooka",
+
+  featuredThreshold: 5,
+  maxRepos: 100,
+  sortBy: "updated" as const,
+};
+
+const getProjectImage = (repo: GitHubRepo): string => {
+  if (repo.homepage) {
+    return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
+  }
+
+  return "https://opengraph.githubassets.com/1/torvalds/reddit-news";
+};
+
+interface GitHubProject {
+  id: number;
+  category: string;
+  title: string;
+  image: string;
+  url: string;
+  description: string;
+  stars: number;
+  language: string;
+  isPrivate: boolean;
+  ownerLogin?: string;
+  homepage?: string | null;
+  isFeatured: boolean;
+  updatedAt?: string;
+}
 
 export default async function PortfolioPage() {
-  const projects = await fetchCompletedProjects();
-  const infrastructure = projects.filter(project => infrastructureSlugs.has(project.slug));
-  const enterprise = projects.filter(project => enterpriseSlugs.has(project.slug));
-  const archive = projects.filter(project => !infrastructureSlugs.has(project.slug) && !enterpriseSlugs.has(project.slug));
-  return <article className={styles.page} data-page="portfolio">
-    <header className={styles.subpageHeader}><p className={styles.eyebrow}>PROFESSIONAL EVIDENCE</p><h1>Selected work.</h1><p className={styles.description}>Real infrastructure, operational problem-solving and enterprise technology. Earlier application work is retained as evidence, not the primary professional identity.</p><div className={styles.actions}><Link href="/case-studies" className={styles.outlineButton}>All case studies <ArrowUpRight size={17} aria-hidden="true"/></Link><a href="https://github.com/ambooka" className={styles.textLink} target="_blank" rel="noopener noreferrer">GitHub archive <ArrowUpRight size={17} aria-hidden="true"/></a></div></header>
-    <section className={styles.section}><SectionHeading index="01 / INFRASTRUCTURE" title="Operational systems." description="Network and workplace infrastructure experience."/><div className={styles.workGrid}>{infrastructure.map((project,i)=><WorkCard project={project} number={i+1} key={project.slug}/>)}</div></section>
-    <section className={styles.section}><SectionHeading index="02 / ENTERPRISE SYSTEMS" title="Business technology." description="Systems integration, operational workflows and earlier delivery."/><div className={styles.workGrid}>{enterprise.map((project,i)=><WorkCard project={project} number={i+1} key={project.slug}/>)}</div></section>
-    {archive.length>0 && <section className={styles.archive}><details><summary>Earlier engineering projects ({archive.length})</summary><div className={styles.workGrid}>{archive.map((project,i)=><WorkCard project={project} number={i+1} key={project.slug}/>)}</div></details></section>}
-    <ContactBand/>
-  </article>;
+  const allProjects = await fetchCompletedProjects();
+  const featuredProjects = allProjects.filter((project) => project.featured);
+  let initialProjects: GitHubProject[] | undefined;
+
+  try {
+    const githubService = new GitHubService(process.env.GITHUB_TOKEN);
+    const repos = await githubService.getRepositories(githubConfig.username, {
+      maxRepos: githubConfig.maxRepos,
+      sortBy: githubConfig.sortBy,
+      includePrivate: false,
+    });
+
+    initialProjects = repos
+      .map((repo) => ({
+        id: repo.id,
+        category: repo.language?.toLowerCase() || "other",
+        title: repo.name,
+        image: getProjectImage(repo),
+        url: repo.html_url,
+        description: repo.description || "",
+        stars: repo.stargazers_count,
+        language: repo.language || "Other",
+        isPrivate: Boolean(repo.private),
+        ownerLogin: repo.owner?.login,
+        homepage: repo.homepage,
+        isFeatured:
+          repo.stargazers_count >= githubConfig.featuredThreshold ||
+          Boolean(repo.homepage),
+        updatedAt: repo.pushed_at || repo.updated_at,
+      }))
+      .sort((a, b) => {
+        const dateA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+        const dateB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+        return dateB - dateA;
+      });
+  } catch (error) {
+    console.error("Failed to fetch projects server-side:", error);
+  }
+
+  const githubProjects = initialProjects || [];
+  const itemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: [
+      ...featuredProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.oneLine,
+          url: `https://ambooka.dev${project.proof.caseStudy || "/portfolio"}`,
+        },
+      })),
+      ...githubProjects.map((project, index) => ({
+        "@type": "ListItem",
+        position: featuredProjects.length + index + 1,
+        item: {
+          "@type": "SoftwareSourceCode",
+          name: project.title,
+          description: project.description,
+          url: project.url,
+          programmingLanguage: project.language,
+        },
+      })),
+    ],
+  } as unknown as WithContext<ItemList>;
+
+  return (
+    <>
+      <JsonLd schema={itemListSchema} />
+      <Portfolio
+        isActive
+        github={githubConfig}
+        initialProjects={initialProjects}
+        featuredProjects={featuredProjects}
+        allProjects={allProjects}
+      />
+    </>
+  );
 }

@@ -4,7 +4,9 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import GitHubStatsWidget from "@/components/widgets/GitHubStatsWidget";
+import FounderVentureWidget from "@/components/widgets/FounderVentureWidget";
+import Link from "next/link";
+import { ArrowUpRight, ShieldCheck, Server, Cloud, Network } from "lucide-react";
 import FeaturedWorkWidget from "@/components/widgets/FeaturedWorkWidget";
 import type { Project } from "@/types/portfolio";
 import EngineeringBentoGrid from "@/components/widgets/EngineeringBentoGrid";
@@ -26,7 +28,7 @@ import {
   defaultViewport,
 } from "@/lib/motion";
 
-const PROFESSIONAL_FOCUS = "Infrastructure · Security · Systems";
+const PROFESSIONAL_FOCUS = "Founder · Sufrone";
 
 // --- Interfaces (from original file) ---
 interface Testimonial {
@@ -177,7 +179,6 @@ export default function About({
   const [loading, setLoading] = useState(!initialData);
 
   const [caseStudyCount] = useState(initialData?.caseStudyCount || 0);
-  const [projectCount] = useState(initialData?.projectCount || 0);
   const [, setKpiStats] = useState<KpiStats>({
     years_experience:
       initialData?.personalInfo?.kpi_stats?.years_experience || "3+",
@@ -290,15 +291,14 @@ export default function About({
                 className="!text-[1.75rem] sm:!text-3xl lg:!text-4xl font-extrabold mb-3 leading-tight tracking-tight text-[hsl(var(--foreground))]"
               >
                 <span className="bg-gradient-to-br from-[hsl(var(--accent))] to-[hsl(var(--secondary))] bg-clip-text text-transparent">
-                  {PROFESSIONAL_TITLE}
+                  Abdulrahman Ambooka Msah
                 </span>
               </motion.h1>
 
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-1 sm:mt-2">
                 <p className="text-[0.8rem] md:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
-                  <span className="text-[hsl(var(--accent))] font-semibold ml-1">
-                    {PROFESSIONAL_SCOPE}
-                  </span>
+                  <span className="font-bold text-[hsl(var(--foreground))]">{PROFESSIONAL_TITLE}</span>
+                  <span className="block mt-1">{PROFESSIONAL_SCOPE}</span>
                 </p>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[hsl(var(--accent))]/10 to-[hsl(var(--secondary))]/10 border border-[hsl(var(--accent))]/20 text-[9px] font-bold text-[hsl(var(--accent))] uppercase tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-[hsl(var(--accent))] animate-pulse" />
@@ -323,9 +323,9 @@ export default function About({
               className="flex flex-wrap gap-2.5 max-sm:grid max-sm:grid-cols-3"
             >
               {[
-                { label: "Years Exp", value: "3+" },
+                { label: "Workstations", value: "40+" },
                 { label: "Case Studies", value: caseStudyCount, counter: true },
-                { label: "Projects", value: projectCount, counter: true },
+                { label: "Devices supported", value: "200+" },
               ].map((stat, i) => (
                 <div
                   key={i}
@@ -394,6 +394,8 @@ export default function About({
             </motion.div>
           </motion.section>
 
+          <FounderVentureWidget />
+
           {/* 2. Dashboard Grid (Layout) */}
           <motion.div
             className="dashboard-grid grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2"
@@ -460,7 +462,7 @@ export default function About({
             <div className="absolute -bottom-[20%] -left-[10%] w-[40%] h-[140%] rounded-full bg-[radial-gradient(circle,hsl(var(--secondary)/0.06),transparent_55%)] pointer-events-none" />
 
             <h2 className="text-[clamp(1.25rem,2.8vw,1.7rem)] font-extrabold text-[hsl(var(--foreground))] tracking-[-0.03em] mb-1.5">
-              What I Build
+              Engineering Focus
             </h2>
             <p className="max-w-[72ch] text-[0.88rem] leading-relaxed text-[hsl(var(--muted-foreground))] mb-5">
               The systems I operate today and the capabilities I am developing through Sufrone.
@@ -481,21 +483,7 @@ export default function About({
                   tags: ["Linux", "Windows Server", "Networking"],
                   iconBase:
                     "text-[hsl(var(--accent))] bg-[hsl(var(--accent))/0.1]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polyline points="16 18 22 12 16 6" />
-                      <polyline points="8 6 2 12 8 18" />
-                    </svg>
-                  ),
+                  iconSvg: (<Server size={24} />),
                 },
                 {
                   phase: "Current specialization",
@@ -504,20 +492,7 @@ export default function About({
                   tags: ["Active Directory", "Access Control", "Security"],
                   iconBase:
                     "text-[hsl(var(--secondary))] bg-[hsl(var(--secondary))/0.1]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-                    </svg>
-                  ),
+                  iconSvg: (<ShieldCheck size={24} />),
                 },
                 {
                   phase: "Developing capability",
@@ -525,22 +500,7 @@ export default function About({
                   desc: "Building on Linux hosting and container deployment, with a focus on reproducible infrastructure, hybrid cloud and operational resilience.",
                   tags: ["Linux", "Docker", "Cloud Architecture"],
                   iconBase: "text-[hsl(192_82%_37%)] bg-[hsl(192_82%_37%)/0.1]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                      <path d="M2 17l10 5 10-5" />
-                      <path d="M2 12l10 5 10-5" />
-                    </svg>
-                  ),
+                  iconSvg: (<Cloud size={24} />),
                 },
                 {
                   phase: "Professional experience",
@@ -549,24 +509,7 @@ export default function About({
                   tags: ["ERPNext", "Business Systems", "Integration"],
                   iconBase:
                     "text-[hsl(var(--accent))] bg-[hsl(var(--accent))/0.15]",
-                  iconSvg: (
-                    <svg
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.5V11a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V9.5c1.2-.7 2-2 2-3.5a4 4 0 0 0-4-4Z" />
-                      <path d="M8 14v.5" />
-                      <path d="M16 14v.5" />
-                      <path d="M12 14v8" />
-                      <path d="M8 18h8" />
-                    </svg>
-                  ),
+                  iconSvg: (<Network size={24} />),
                 },
               ].map((card, i) => {
                 const tags = card.tags;
@@ -676,20 +619,7 @@ export default function About({
             </div>
           </motion.section>
 
-          {/* 7. GitHub Activity */}
-          <motion.section
-            className="min-w-0"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            transition={scrollRevealTransition}
-          >
-            <GitHubStatsWidget
-              fullWidth
-              initialStats={initialData?.githubStats}
-            />
-          </motion.section>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))/0.8] p-4 text-sm shadow-sm"><span className="text-[hsl(var(--muted-foreground))]">Earlier software and open-source work remains part of my engineering background.</span><Link href="/portfolio" className="inline-flex items-center gap-2 font-bold text-[hsl(var(--foreground))]">Explore the work archive <ArrowUpRight size={16} /></Link></div>
         </div>
       </article>
     </AnimatedPage>

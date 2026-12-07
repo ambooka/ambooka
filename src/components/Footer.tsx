@@ -14,9 +14,11 @@ import {
 
 const NAV_LINKS = [
   { label: "Overview", href: "/" },
+  { label: "Sufrone", href: "/sufrone" },
   { label: "CV", href: "/resume" },
   { label: "Work", href: "/portfolio" },
-  { label: "Writing", href: "/blog" },
+  { label: "Insights", href: "/blog" },
+  { label: "Direction", href: "/direction" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

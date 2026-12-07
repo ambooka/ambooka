@@ -61,7 +61,7 @@ const EDUCATION = [
   {
     degree: "BSc Computer Science",
     school: "Maseno University",
-    year: "2020 - 2024",
+    year: "Graduated 2025",
     logo: "/assets/badges/maseno-university.png",
   },
   {
@@ -161,7 +161,7 @@ export default function ProfileWidget({
         <div className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[hsl(var(--accent))/0.12] text-[hsl(var(--accent))] shrink-0">
           <Rocket size={16} />
         </div>
-        <span>Build Profile & Education</span>
+        <span>Founder Profile & Education</span>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -180,7 +180,7 @@ export default function ProfileWidget({
             <div className="flex flex-col flex-1 min-w-0 pt-0.5">
               <div className="flex min-w-0 flex-wrap items-center gap-2 mb-1.5">
                 <span className="inline-flex items-center px-2.5 py-1 rounded-[6px] bg-[hsl(var(--accent))/0.1] text-[hsl(var(--accent))] text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                  Computer Science Graduate
+                  Founder · Sufrone
                 </span>
               </div>
               <h3 className="m-0 text-[1.1rem] sm:text-xl font-extrabold leading-tight tracking-tight text-[hsl(var(--foreground))] break-words">

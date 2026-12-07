@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Briefcase, FileText, LayoutDashboard, MessageSquare, NotebookPen, Send } from 'lucide-react'
+import { Briefcase, FileText, LayoutDashboard, MessageSquare, Building2, Send } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { navIndicatorTransition } from '@/lib/motion'
 
@@ -11,8 +11,8 @@ const NAV_ITEMS = [
     { id: 'about', label: 'Overview', href: '/', icon: <LayoutDashboard size={20} /> },
     { id: 'resume', label: 'CV', href: '/resume', icon: <FileText size={20} /> },
     { id: 'portfolio', label: 'Work', href: '/portfolio', icon: <Briefcase size={20} /> },
-    { id: 'blog', label: 'Writing', href: '/blog', icon: <MessageSquare size={20} /> },
-    { id: 'direction', label: 'Direction', href: '/direction', icon: <NotebookPen size={20} /> },
+    { id: 'blog', label: 'Insights', href: '/blog', icon: <MessageSquare size={20} /> },
+    { id: 'sufrone', label: 'Sufrone', href: '/sufrone', icon: <Building2 size={20} /> },
     { id: 'contact', label: 'Contact', href: '/contact', icon: <Send size={20} /> }
 ] as const
 

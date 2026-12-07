@@ -21,3 +21,6 @@ Do not merge, change DNS or production Supabase data, or deploy production funct
 - Shared editorial navigation/footer, responsive menu and inline résumé printing; dashboard overlays and repository statistics are removed from the primary public experience.
 - Existing brand palette and portrait retained; historical application projects remain in the work archive. No database changes or production merge.
 - Build and browser checks remain required before production.
+
+## Design continuity revision
+Following review, restore the main branch dashboard composition, animated navigation, profile drawer, original spacing, visual depth and shared utility controls. The new founder venture panel and security-first proof use the incumbent design system rather than an editorial replacement. Restore interactive work browsing, while giving infrastructure cases priority. Earlier content changes and Sufrone/direction routes remain intact. No production merge.

@@ -9,9 +9,10 @@ import { navIndicatorTransition, buttonTap } from '@/lib/motion'
 
 const NAV_ITEMS = [
     { id: 'about', label: 'Overview', href: '/' },
+    { id: 'sufrone', label: 'Sufrone', href: '/sufrone' },
     { id: 'resume', label: 'CV', href: '/resume' },
     { id: 'portfolio', label: 'Work', href: '/portfolio' },
-    { id: 'blog', label: 'Writing', href: '/blog' },
+    { id: 'blog', label: 'Insights', href: '/blog' },
     { id: 'direction', label: 'Direction', href: '/direction' },
     { id: 'contact', label: 'Contact', href: '/contact' }
 ] as const
