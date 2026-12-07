@@ -11,8 +11,8 @@ export type FounderPost = { title: string; slug: string; published_at: string | 
 import { SUFRONE_LINKS } from "@/data/sufrone-links";
 
 const initiatives = [
- { name: "Infrastructure & hosting", status: "Existing work", description: "The operational foundation: Linux hosting, networks and dependable service delivery.", image: "/icons/3d/cloud-server.png", icon: Server, href: SUFRONE_LINKS.infrastructure },
- { name: "Mail infrastructure", status: "Self-hosted systems", description: "Independent business email infrastructure, delivery and service administration.", image: "/icons/3d/data-flow.png", icon: Mail, href: SUFRONE_LINKS.mail },
+ { name: "Infrastructure & hosting", status: "Existing work", description: "The operational foundation: Linux hosting, networks and dependable service delivery.", image: "/icons/3d/cloud-server.svg", icon: Server, href: SUFRONE_LINKS.infrastructure },
+ { name: "Mail infrastructure", status: "Self-hosted systems", description: "Independent business email infrastructure, delivery and service administration.", image: "/icons/3d/data-flow.svg", icon: Mail, href: SUFRONE_LINKS.mail },
  { name: "Sufrone Education", status: "Hosted demonstration", description: "Custom applications, APIs and role-aware workflows for connected school operations.", image: "/images/education/school-erp.png", icon: GraduationCap, href: SUFRONE_LINKS.education },
 ];
 const principles = [
@@ -45,7 +45,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
    <motion.section className={styles.vision} variants={entrance}>
     <div className={styles.cardTop}><span className={styles.iconBox}><Compass size={22}/></span><span className={styles.kicker}>THE DIRECTION</span></div>
     <div><h2>Secure systems.<br/>Lasting impact.</h2><p className={styles.body}>A long-term vision for dependable digital infrastructure, with security and resilience at its core.</p></div>
-    <Image src="/icons/3d/neural-network.png" alt="" width={160} height={160} className={styles.visionArt}/>
+    <Image src="/icons/3d/neural-network.svg" alt="" width={160} height={160} className={styles.visionArt}/>
     <Link href="/direction" className={styles.inlineLink}>What I believe in <ArrowUpRight size={16}/></Link>
    </motion.section>
   </motion.div>
@@ -60,7 +60,7 @@ export default function FounderOverview({posts}: {posts: FounderPost[]}) {
    </div>
    <div className={styles.ecosystem} aria-label="Sufrone engineering concept">
     <div className={styles.ecosystemCaption}><span>THE ENGINEERING CONCEPT</span><span>01 — 03</span></div>
-    <div className={styles.ecosystemCenter}><Image src="/icons/3d/cloud-server.png" alt="" width={128} height={128}/><div><strong>Enterprise systems</strong><span>Connected by design</span></div></div>
+    <div className={styles.ecosystemCenter}><Image src="/icons/3d/cloud-server.svg" alt="" width={128} height={128}/><div><strong>Enterprise systems</strong><span>Connected by design</span></div></div>
     <div className={styles.ecosystemStem}/>
     <div className={styles.ecosystemNodes}>{[{name:"Infrastructure",Icon:Server},{name:"Security",Icon:ShieldCheck},{name:"Integration",Icon:Network}].map(({name,Icon})=><div key={name}><Icon size={22}/><span>{name}</span></div>)}</div>
     <p>Strategic focus · not a live service map</p>

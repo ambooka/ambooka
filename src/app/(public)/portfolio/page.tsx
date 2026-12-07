@@ -32,7 +32,7 @@ const getProjectImage = (repo: GitHubRepo): string => {
     return `https://opengraph.githubassets.com/1/${repo.owner?.login}/${repo.name}`;
   }
 
-  return "/icons/3d/code-blocks.png";
+  return "/icons/3d/code-blocks.svg";
 };
 
 interface GitHubProject {

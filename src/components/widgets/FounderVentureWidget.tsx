@@ -27,7 +27,7 @@ export default function FounderVentureWidget() {
    <div className="relative mt-5 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] items-center gap-3 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card)/0.55)] p-3 shadow-sm backdrop-blur-md lg:mt-0 sm:p-4">
       <div className="relative flex min-w-0 flex-col items-center justify-center text-center">
        <div className="pointer-events-none absolute inset-3 rounded-full bg-[hsl(var(--accent)/0.12)] blur-2xl"/>
-       <Image src="/icons/3d/cloud-server.png" alt="" width={160} height={160} className="relative h-auto w-full max-w-[140px] object-contain" />
+       <Image src="/icons/3d/cloud-server.svg" alt="" width={160} height={160} className="relative h-auto w-full max-w-[140px] object-contain" />
        <span className="relative text-[9px] font-extrabold uppercase tracking-wider text-[hsl(var(--muted-foreground))]">Systems approach</span>
       </div>
       <div className="grid gap-2">{pillars.map(({title,detail,Icon})=><div key={title} className="flex min-w-0 items-center gap-2 rounded-xl border border-[hsl(var(--border))] bg-[hsl(var(--card)/0.85)] p-2 shadow-sm"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[hsl(var(--accent)/0.12)] text-[hsl(var(--accent))]"><Icon size={17}/></span><div className="min-w-0"><p className="text-xs font-extrabold leading-tight">{title}</p><p className="mt-0.5 text-[10px] leading-tight text-[hsl(var(--muted-foreground))]">{detail}</p></div></div>)}</div>
