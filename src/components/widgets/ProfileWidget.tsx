@@ -52,9 +52,9 @@ export interface ProfileWidgetProps {
 const PROFILE_FACTS = [{ label: "Base", value: "Nairobi, Kenya" }];
 
 const CURRENT_FOCUS = [
-  "Software Engineering",
-  "Backend Systems",
-  "ERP & Infrastructure",
+  "Enterprise Infrastructure",
+  "Cybersecurity",
+  "Cloud & Systems",
 ];
 
 const EDUCATION = [

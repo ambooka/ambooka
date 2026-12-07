@@ -12,7 +12,6 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import {
   withSufroneExperience,
-  CV_URL,
   PROFESSIONAL_SUMMARY,
   PROFESSIONAL_TITLE,
 } from "@/data/professional-profile";
@@ -477,7 +476,7 @@ export default function Resume({ isActive = false, initialData }: ResumeProps) {
           <p className="text-sm leading-7 text-[hsl(var(--muted-foreground))]">
             {PROFESSIONAL_SUMMARY}
           </p>
-          <a href={CV_URL} download className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[hsl(var(--primary))] px-4 py-2 text-sm font-semibold text-[hsl(var(--primary-foreground))]">Download ERPNext / Frappe CV</a>
+          <p className="mt-4 text-sm text-[hsl(var(--muted-foreground))]">Current professional experience and selected work are listed below. A dedicated infrastructure and security CV is being prepared.</p>
           <p className="mt-4 text-xs font-bold text-[hsl(var(--foreground))]">
             {[
               resumeData.personal_info.email,

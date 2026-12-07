@@ -74,8 +74,9 @@ export const fetchCompletedProjects = async (): Promise<Project[]> => {
       project.recruiter_summary || project.one_line || project.description || "",
   }));
   const existing = records.length ? records : sourceProjects;
-  const priority = ["sufrone-education", "hebatullah-erpnext-implementation", "mpesa-payment-integration-library"];
-  return [educationProject, ...existing.filter(p => p.slug !== educationProject.slug)].map(p => ({...p, displayOrder: priority.includes(p.slug) ? priority.indexOf(p.slug) : 10 + p.displayOrder})).sort((a,b) => a.displayOrder-b.displayOrder);
+  const priority = ["company-it-infrastructure-rollout", "mmust-lab-network-support", "sufrone-education", "hebatullah-erpnext-implementation", "mpesa-payment-integration-library"];
+  const infrastructure = sourceProjects.filter(p => priority.slice(0, 2).includes(p.slug) && !existing.some(record => record.slug === p.slug));
+  return [educationProject, ...existing.filter(p => p.slug !== educationProject.slug), ...infrastructure].map(p => ({...p, featured: priority.includes(p.slug), displayOrder: priority.includes(p.slug) ? priority.indexOf(p.slug) : 10 + p.displayOrder})).sort((a,b) => a.displayOrder-b.displayOrder);
 };
 
 export const fetchCaseStudies = async (): Promise<CaseStudy[]> => {

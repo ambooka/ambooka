@@ -10,9 +10,9 @@ import styles from "./featured-work.module.css";
 export default function FeaturedWorkWidget({projects}: {projects?: Project[]}) {
  const collection = projects?.length ? projects : [educationProject, ...releaseProjects];
  const education = collection.find(project => project.slug === educationProject.slug) || educationProject;
- const supporting = ["hebatullah-erpnext-implementation", "mpesa-payment-integration-library"].map(slug => collection.find(project => project.slug === slug)).filter((project): project is Project => Boolean(project));
+ const supporting = ["company-it-infrastructure-rollout", "mmust-lab-network-support"].map(slug => collection.find(project => project.slug === slug)).filter((project): project is Project => Boolean(project));
  return <section className={styles.panel} aria-labelledby="featured-projects-heading">
-  <div className={styles.heading}><h2 id="featured-projects-heading">Featured projects</h2><Link href="/portfolio">View all <ArrowRight size={15}/></Link></div>
+  <div className={styles.heading}><h2 id="featured-projects-heading">Selected work</h2><Link href="/portfolio">View all <ArrowRight size={15}/></Link></div>
   <article className={styles.education}>
    <Link href={education.proof.caseStudy || "/portfolio"} className={styles.preview} aria-label="Explore Sufrone Education case study"><Image src="/images/education/school-erp.png" width={1440} height={1000} alt="Bayinah ERPNext demonstration showing a teacher’s school workspace" sizes="(max-width: 1024px) 92vw, 45vw" priority/></Link>
    <h3>{education.title}</h3><p className={styles.status}>ERPNext / Frappe development · Hosted demo</p>
