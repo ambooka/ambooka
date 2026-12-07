@@ -39,3 +39,6 @@ Replaced generic templates for seven reviewed projects with distinct problem, ar
 
 ### Company product routing
 Primary Education product links go to Sufrone's /marketplace/sufrone-education page (verified in company source), with the existing hosted demo and portfolio case study as secondary actions. Infrastructure and mail link to /managed-technology rather than a personal portfolio anchor. Ziada links to the company homepage pending a verified dedicated public product route. Other original projects retain their source links; no undocumented product URLs are invented. Live company routes were not independently reachable during review.
+
+## Chatbot release
+Updated the portfolio-chat Edge Function's public knowledge and instructions to reflect the founder narrative, reviewed projects, product destinations and evidence limits. Dynamic context now reads only published article metadata using the anon key; it does not ingest stale private/unreviewed CMS data. Deploy separately from Vercel using `supabase functions deploy portfolio-chat --project-ref <project-ref>` (preserve the existing function JWT configuration). Existing Gemini environment secrets remain unchanged. No database mutation.
