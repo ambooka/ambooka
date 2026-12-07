@@ -12,7 +12,7 @@ const NAV_ITEMS = [
     { id: 'resume', label: 'CV', href: '/resume' },
     { id: 'portfolio', label: 'Work', href: '/portfolio' },
     { id: 'blog', label: 'Writing', href: '/blog' },
-    { id: 'nexus-log', label: 'Nexus Log', href: '/nexus-log' },
+    { id: 'direction', label: 'Direction', href: '/direction' },
     { id: 'contact', label: 'Contact', href: '/contact' }
 ] as const
 

@@ -1,0 +1,17 @@
+# Career changeover — content phase
+
+Public positioning: Founder & Chief Systems Architect — Sufrone. Employed title remains IT Administrator. Enterprise infrastructure and cybersecurity are the professional direction; prior software work is evidence, not the leading identity. Planned qualifications and OT work are not represented as achieved.
+
+## Phase 1
+- Align headline, summary, founder experience, focus areas, featured work, metadata and public machine-readable context.
+- Replace the Nexus navigation with a concise Engineering Direction page. Keep legacy URL and files for historical access.
+- Retain verified previous work and remove the outdated ERPNext-tailored CV call to action until a new CV is reviewed.
+- Source content overrides stale database build-area copy and existing Sufrone experience for the branch preview. No live Supabase writes.
+
+## Phase 2 — UI review
+- Rework homepage into a founder-led introduction with Sufrone as venture, infrastructure and security as focus, and selected operational evidence before legacy software.
+- Retain the current palette initially; reduce dashboard clutter, repeated title, GitHub activity emphasis and stacked badges. Keep contact and credible résumé easily reachable.
+- Design responsive founder experience, review accessibility, update social preview image and generate a new reviewed infrastructure CV. Test desktop/mobile, build, lint and check database-backed surfaces.
+
+## Release boundary
+Do not merge, change DNS or production Supabase data, or deploy production functions without approval. Review database content, assistant function and résumé variants before production. The public direction excludes private financial targets and internal study schedules. Existing legacy routes remain available. Verify official domain/canonical configuration separately.

@@ -19,14 +19,14 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Résumé-backed case studies for software engineering, payment integrations, infrastructure, ERP systems, and applied computer vision.",
+    "Case studies in enterprise infrastructure, business systems and selected prior engineering work.",
   alternates: {
     canonical: "/case-studies",
   },
   openGraph: {
     title: "Case Studies | Abdulrahman Ambooka Msah",
     description:
-      "Proof-focused case studies covering delivered software, payment integrations, business systems, infrastructure, and computer vision.",
+      "Evidence-led case studies covering infrastructure, operational reliability and business-system delivery.",
     type: "website",
     url: "https://ambooka.dev/case-studies",
     images: [{ url: "/og-image.png", alt: "Abdulrahman Ambooka Msah case studies" }],

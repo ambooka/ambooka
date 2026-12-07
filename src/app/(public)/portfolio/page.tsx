@@ -10,11 +10,11 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Completed software, payment-integration, ERP, infrastructure, and computer-vision projects by Abdulrahman Ambooka Msah.",
+    "Enterprise infrastructure, systems integration and selected earlier engineering work by Abdulrahman Ambooka Msah.",
   openGraph: {
     title: "Portfolio | Abdulrahman Ambooka Msah",
     description:
-      "Recruiter-focused evidence from completed software, backend, business-systems, and infrastructure work.",
+      "Evidence of infrastructure operations, business systems and previous technical delivery.",
     images: ["/og-image.png"],
   },
 };
